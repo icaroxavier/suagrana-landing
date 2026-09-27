@@ -6,12 +6,23 @@ export const SITE = {
   name: 'Sua Grana',
   tagline: 'Veja seu ano financeiro inteiro em uma tela. Saiba quanto sobra em dezembro.',
   shortDescription:
-    'O único app que mostra os 12 meses do seu ano em uma única tela: quanto entra, quanto sai, e quanto sobra no fim. Recorrências automáticas, alertas de pendência, projeção do saldo. 7 dias grátis, sem cartão.',
+    'O app que mostra os 12 meses do seu ano em uma tela: quanto entra, quanto sai e quanto sobra no fim. Recorrências, cartões, metas e contas. Grátis, na web e no iPhone.',
   longDescription:
-    'Pare de planejar mês a mês. O Sua Grana monta janeiro a dezembro em uma tela só — você cadastra suas recorrências uma vez, o app projeta o ano inteiro. Vê quanto sobra todo mês, alertas do que tá pra vencer, saldo do ano acumulado, parcelamentos do cartão automáticos, importação de CSV do banco, dashboard com gráficos. 7 dias grátis sem cartão, garantia incondicional de reembolso em 7 dias após pagar. A partir de R$ 14,99/mês no plano anual.',
+    'Pare de planejar mês a mês. O Sua Grana monta janeiro a dezembro em uma tela só: você cadastra suas recorrências uma vez e o app projeta o ano inteiro. Veja quanto sobra todo mês, o que está pra vencer, a fatura de cada cartão (à vista ou parcelado), suas metas com aporte mensal, o saldo real das contas, quem te deve e um dashboard do ano. Grátis pra usar tudo, com anúncios; a assinatura opcional remove os anúncios a partir de R$ 14,99/mês no plano anual.',
   url: 'https://suagrana.com',
   appUrl: 'https://app.suagrana.com',
   loginUrl: 'https://app.suagrana.com/login',
+  /**
+   * App iOS. O selo "Baixar na App Store" só aparece quando o app está de
+   * fato na loja: `AppStoreBadge` consulta a API pública da Apple (iTunes
+   * lookup) no navegador. Enquanto não estiver, mostra "Em breve no iPhone".
+   * Não precisa redeploy quando a Apple aprovar.
+   */
+  appStoreId: '6812923463',
+  appStoreUrl: 'https://apps.apple.com/br/app/sua-grana/id6812923463',
+  /** Selo oficial da Apple (pt-BR), servido pela própria Apple. */
+  appStoreBadgeUrl:
+    'https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/pt-br',
   contactEmail: 'contato@suagrana.com',
   contactPhoneDisplay: '(85) 99816-4001',
   /**

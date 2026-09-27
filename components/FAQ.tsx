@@ -1,43 +1,49 @@
-const faqs = [
+import type { ReactNode } from 'react'
+
+import { IphoneAvailability } from '@/components/AppStoreBadge'
+
+const faqs: { q: string; a: ReactNode }[] = [
   {
-    q: 'Como funciona o teste grátis?',
-    a: 'Quando você cria a conta, ganha 7 dias com TODAS as funcionalidades liberadas. Não pedimos cartão de crédito no cadastro. Quando os 7 dias acabam, você escolhe um plano (ou sai sem pagar nada — seus dados ficam guardados por 30 dias caso queira voltar).',
+    q: 'É grátis mesmo?',
+    a: 'Sim. Todas as funções ficam liberadas sem pagar nada e sem cadastrar cartão. O app se mantém com anúncios. Se preferir usar sem anúncios, existe uma assinatura opcional a partir de R$ 14,99/mês no plano anual, e ela não libera nada a mais: só tira os anúncios.',
   },
   {
-    q: 'E se eu não gostar depois de pagar?',
-    a: 'Você tem 7 dias pra pedir reembolso integral via email — sem precisar justificar. É garantia incondicional, baseada no Art. 49 do CDC. A gente devolve 100% do valor no mesmo cartão/método em até 5 dias úteis.',
-  },
-  {
-    q: 'Posso cancelar a qualquer momento?',
-    a: 'Sim. Cancela direto no app (Assinatura → Gerenciar) — abre o portal do Stripe e em 2 cliques você cancela. Mantém o acesso até o fim do ciclo que já pagou.',
+    q: 'E se eu assinar e me arrepender?',
+    a: 'Você tem 7 dias pra pedir reembolso integral, sem precisar justificar (CDC, Art. 49). Depois disso, dá pra cancelar a qualquer momento em Meu perfil → Gerenciar, e você continua sem anúncios até o fim do período já pago.',
   },
   {
     q: 'Qual a diferença pro Mobills / Organizze?',
-    a: 'Os dois são ótimos, mas pensam em "mês a mês". O Sua Grana mostra o ANO INTEIRO numa tela só — janeiro a dezembro, sobra mensal, sobra anual, projeção do saldo. Pra quem quer planejar (e não só registrar) o ano, é uma diferença grande. Veja a comparação completa logo acima.',
-  },
-  {
-    q: 'Meus dados financeiros estão seguros?',
-    a: 'Sim. Dados em PostgreSQL gerenciado (Supabase) com criptografia em repouso e em trânsito (TLS 1.3). Cada conta só consegue ler seus próprios dados via Row-Level Security do banco. Pagamentos passam pela Stripe — número de cartão NUNCA toca nosso servidor. LGPD compliance completa (opt-in granular pra analytics/marketing, política transparente, direito de exclusão).',
+    a: 'Os dois são ótimos, mas pensam mês a mês. O Sua Grana mostra o ANO INTEIRO numa tela só: janeiro a dezembro, sobra de cada mês e do ano, metas e faturas dentro do mesmo planejamento. Pra quem quer planejar o ano (e não só registrar gastos), faz bastante diferença.',
   },
   {
     q: 'Funciona no celular?',
-    a: 'Funciona — é um web app responsivo, abre direto no navegador do celular sem instalar nada. App nativo (iOS/Android) está no roadmap pra 2027.',
+    a: (
+      <>
+        Sim. Funciona no navegador de qualquer celular, sem instalar nada, e{' '}
+        <IphoneAvailability />, com lembretes pra não esquecer as contas. É a
+        mesma conta na web e no app. Android está no roadmap.
+      </>
+    ),
+  },
+  {
+    q: 'Meus dados financeiros estão seguros?',
+    a: 'Sim. Os dados ficam em bancos PostgreSQL gerenciados, com criptografia em trânsito (TLS) e em repouso, e cada acesso é validado pela sua sessão: uma conta nunca enxerga os dados de outra. Pagamentos da assinatura passam pela Stripe; o número do cartão nunca passa pelos nossos servidores. Seguimos a LGPD, com consentimento separado pra cookies de análise e marketing.',
+  },
+  {
+    q: 'Posso apagar minha conta?',
+    a: 'Pode, direto no app: Minha conta → Privacidade e meus dados → Excluir minha conta. A exclusão apaga a conta e todos os seus dados na hora (LGPD, Art. 18). Se quiser uma cópia dos seus dados antes, peça pelo e-mail privacidade@suagrana.com.',
   },
   {
     q: 'Posso usar com mais de uma pessoa? (família/casal)',
-    a: 'Hoje cada assinatura é individual. Casais usam contas separadas e cada um cuida da sua grade. Suporte a contas compartilhadas (família) está no roadmap.',
+    a: 'Hoje cada conta é individual; casais costumam usar uma conta cada. Contas compartilhadas estão no roadmap.',
   },
   {
-    q: 'E se eu quiser exportar tudo pra fora?',
-    a: 'Você pode exportar seus lançamentos em CSV a qualquer momento. Cancelou e quer apagar tudo? Pede pelo email e a gente exclui em 48h (LGPD Art. 18). Sem amarrar você por dado.',
-  },
-  {
-    q: 'Por que pagar se eu já tenho uma planilha?',
-    a: 'Planilha quebra com fórmula errada. Não te avisa do que tá pra vencer. Não importa CSV automaticamente. Não tem dashboard. Não roda no celular. E você gasta 1-2h por mês mantendo ela. R$ 14,99/mês é o preço de um café por semana pra essas horas de volta.',
+    q: 'Por que usar se eu já tenho uma planilha?',
+    a: 'Planilha quebra com uma fórmula errada, não avisa o que está pra vencer, não calcula a fatura do cartão sozinha e é ruim de usar no celular. E ainda toma 1 a 2 horas por mês pra manter. O Sua Grana faz tudo isso e é grátis.',
   },
   {
     q: 'É confiável? Vocês são uma empresa?',
-    a: 'Sim — produto da Xavier Tecnologia LTDA, CNPJ 43.702.960/0001-06, sede em Fortaleza/CE. Suporte humano por WhatsApp e email. Você fala com pessoa, não com bot.',
+    a: 'Sim: produto da Xavier Tecnologia LTDA, CNPJ 43.702.960/0001-06, com sede em Fortaleza/CE. Suporte humano por WhatsApp e e-mail: você fala com pessoa, não com robô.',
   },
 ]
 

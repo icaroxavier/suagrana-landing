@@ -3,6 +3,7 @@ import { Hero } from '@/components/Hero'
 import { SocialProof } from '@/components/SocialProof'
 import { ForWhom } from '@/components/ForWhom'
 import { ProductTour } from '@/components/ProductTour'
+import { AppDownload } from '@/components/AppDownload'
 import { HowItWorks } from '@/components/HowItWorks'
 import { Comparison } from '@/components/Comparison'
 import { Features } from '@/components/Features'
@@ -17,13 +18,14 @@ import { Footer } from '@/components/Footer'
  *  1. Hero            → captura atenção com pergunta-gatilho
  *  2. SocialProof     → 4 promessas mensuráveis (no lugar de logos)
  *  3. ForWhom         → "será que serve pra mim?" — quebra objeção
- *  4. ProductTour     → demonstração visual (4 telas)
- *  5. HowItWorks      → 3 passos simples
- *  6. Comparison      → vs Mobills/Organizze/planilha
- *  7. Features        → varredura de tudo que tem
- *  8. Pricing         → preços + selo de garantia
- *  9. FAQ             → fecha objeções restantes
- * 10. FinalCTA        → último empurrão + selos
+ *  4. ProductTour     → telas REAIS do app (screenshots da conta demo)
+ *  5. AppDownload     → app no celular + selo App Store (automático)
+ *  6. HowItWorks      → 3 passos simples
+ *  7. Comparison      → vs Mobills/Organizze/planilha
+ *  8. Features        → varredura de tudo que tem
+ *  9. Pricing         → grátis + assinatura opcional sem anúncios
+ * 10. FAQ             → fecha objeções restantes
+ * 11. FinalCTA        → último empurrão + selos
  */
 export default function Page() {
   return (
@@ -34,6 +36,7 @@ export default function Page() {
         <SocialProof />
         <ForWhom />
         <ProductTour />
+        <AppDownload />
         <HowItWorks />
         <Comparison />
         <Features />

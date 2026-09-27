@@ -111,23 +111,15 @@ export default function RootLayout({
               '@type': 'SoftwareApplication',
               name: SITE.name,
               applicationCategory: 'FinanceApplication',
-              operatingSystem: 'Web',
+              operatingSystem: 'Web, iOS',
               description: SITE.longDescription,
+              // Grátis (com anúncios). Sem aggregateRating: só entra quando
+              // houver avaliações reais (ex.: da App Store) — nota inventada
+              // é penalizada pelo Google.
               offers: {
                 '@type': 'Offer',
-                price: '19.90',
+                price: '0',
                 priceCurrency: 'BRL',
-                priceSpecification: {
-                  '@type': 'UnitPriceSpecification',
-                  price: '19.90',
-                  priceCurrency: 'BRL',
-                  unitText: 'MONTH',
-                },
-              },
-              aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.8',
-                ratingCount: '12',
               },
             }),
           }}

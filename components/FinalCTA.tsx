@@ -5,13 +5,11 @@ import { ArrowRight, ShieldCheck, Clock } from 'lucide-react'
 
 import { SITE } from '@/lib/site'
 import { trackLeadCTA } from '@/lib/metaPixel'
+import { AppStoreBadge } from '@/components/AppStoreBadge'
 
 /**
  * CTA final — urgência sutil (não falsa) baseada no calendário real do user:
  * o ano tem 12 meses e cada mês que passa sem planejar é mês perdido.
- *
- * Reforça selos de segurança lado a lado do botão pra remover ansiedade
- * no clique.
  */
 export function FinalCTA() {
   return (
@@ -28,38 +26,41 @@ export function FinalCTA() {
         </h2>
 
         <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-relaxed text-slate-600">
-          Cadastra suas recorrências, o app monta o ano inteiro pra você. Sem
-          planilha. Sem fórmula. Sem cartão pra começar.
+          Cadastre suas recorrências e o app monta o ano inteiro pra você. Sem
+          planilha, sem fórmula e sem pagar nada.
         </p>
 
-        <Link
-          href={SITE.loginUrl}
-          onClick={() => trackLeadCTA('final_cta')}
-          className="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-income px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-emerald-200/50 transition-all hover:bg-emerald-700 hover:shadow-xl"
-        >
-          Criar minha conta grátis
-          <ArrowRight className="h-5 w-5" />
-        </Link>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href={SITE.loginUrl}
+            onClick={() => trackLeadCTA('final_cta')}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-emerald-200/50 transition-all hover:bg-emerald-700 hover:shadow-xl"
+          >
+            Criar minha conta grátis
+            <ArrowRight className="h-5 w-5" />
+          </Link>
+          <AppStoreBadge height={56} />
+        </div>
 
-        {/* Selos lado a lado, removem fricção */}
         <ul className="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-600">
+          <li className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-emerald-600" />
+            Grátis pra usar tudo
+          </li>
           <li className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             Sem cartão no cadastro
           </li>
           <li className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            Reembolso garantido em 7 dias
-          </li>
-          <li className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            Cancele quando quiser
+            Web e iPhone
           </li>
         </ul>
 
         <p className="mt-4 text-xs text-slate-500">
-          A partir de <strong className="text-slate-700">R$ 14,99/mês</strong>{' '}
-          no plano anual. Garantia incondicional pelo CDC Art. 49.
+          Quer sem anúncios? Assinatura opcional a partir de{' '}
+          <strong className="text-slate-700">R$ 14,99/mês</strong> no plano
+          anual.
         </p>
       </div>
     </section>

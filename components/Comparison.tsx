@@ -14,10 +14,9 @@ const rows: Row[] = [
   { feature: 'Cadastra recorrência uma vez (e o ano inteiro aparece)', suaGrana: true, mobills: true, organizze: true, planilha: false },
   { feature: 'Faturas de cartão com parcelamento automático', suaGrana: true, mobills: true, organizze: true, planilha: false },
   { feature: 'Alertas de pendências (atrasado, vence hoje, próximos)', suaGrana: true, mobills: true, organizze: true, planilha: false },
-  { feature: 'Reservas com cascata por prioridade', suaGrana: true, mobills: false, organizze: false, planilha: false },
-  { feature: 'Importar extrato em CSV', suaGrana: true, mobills: '⚠️ pago', organizze: '⚠️ pago', planilha: '⚠️ manual' },
+  { feature: 'Metas com aporte dentro do planejamento do mês', suaGrana: true, mobills: '?', organizze: '?', planilha: '⚠️ manual' },
   { feature: 'Dashboard de projeção do ano', suaGrana: true, mobills: '⚠️ só mês', organizze: '⚠️ só mês', planilha: false },
-  { feature: 'Sem propaganda (mesmo no grátis)', suaGrana: true, mobills: false, organizze: false, planilha: true },
+  { feature: 'Todas as funções liberadas no plano grátis', suaGrana: '✓ com anúncios', mobills: '?', organizze: '?', planilha: true },
   { feature: 'LGPD + criptografia + opt-in granular', suaGrana: true, mobills: '?', organizze: '?', planilha: false },
 ]
 
@@ -73,7 +72,8 @@ export function Comparison() {
         </div>
 
         <p className="mt-4 text-center text-xs text-slate-500">
-          Comparação baseada em sites oficiais e planos pagos comparáveis (junho/2026). Errei algo?{' '}
+          Concorrentes: baseado nos sites oficiais e planos pagos comparáveis
+          (junho/2026); &quot;?&quot; = não documentado. Errei algo?{' '}
           <a href="mailto:contato@suagrana.com" className="underline hover:text-slate-700">
             me avisa
           </a>

@@ -1,10 +1,10 @@
-import { Clock, Eye, FileSpreadsheet, ShieldCheck } from 'lucide-react'
+import { BadgeDollarSign, Eye, FileSpreadsheet, ShieldCheck } from 'lucide-react'
 
 const numbers = [
   {
-    icon: Clock,
-    metric: '5 min',
-    label: 'pra ver o ano inteiro projetado',
+    icon: BadgeDollarSign,
+    metric: 'R$ 0',
+    label: 'pra usar todas as funções',
   },
   {
     icon: Eye,

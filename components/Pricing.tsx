@@ -6,33 +6,19 @@ import { Check, Crown, Sparkles, ShieldCheck } from 'lucide-react'
 import { SITE } from '@/lib/site'
 import { trackLeadCTA } from '@/lib/metaPixel'
 
+/**
+ * Modelo: o app é GRÁTIS pra todo mundo (com anúncios). A assinatura é
+ * opcional e só REMOVE os anúncios — nenhuma função fica presa atrás dela.
+ */
 const plans = [
-  {
-    id: 'monthly',
-    name: 'Mensal',
-    price: 1990,
-    period: '/mês',
-    cycle: 'mensal',
-    save: 0,
-    tagline: 'Sem compromisso',
-  },
-  {
-    id: 'quarterly',
-    name: 'Trimestral',
-    price: 5390,
-    period: 'a cada 3 meses',
-    cycle: 'trimestre',
-    save: 10,
-    tagline: 'Economize 10%',
-  },
+  { id: 'monthly', name: 'Mensal', price: 1990, months: 1, save: 0 },
+  { id: 'quarterly', name: 'Trimestral', price: 5390, months: 3, save: 10 },
   {
     id: 'semiannual',
     name: 'Semestral',
     price: 9990,
-    period: 'a cada 6 meses',
-    cycle: 'semestre',
+    months: 6,
     save: 16,
-    tagline: 'Economize 16%',
     badge: 'Mais popular',
     badgeIcon: Sparkles,
   },
@@ -40,26 +26,23 @@ const plans = [
     id: 'annual',
     name: 'Anual',
     price: 17990,
-    period: '/ano',
-    cycle: 'ano',
+    months: 12,
     save: 25,
-    tagline: 'R$ 14,99/mês equivalente',
     badge: 'Melhor valor',
     badgeIcon: Crown,
     highlighted: true,
   },
 ]
 
-const benefits = [
-  'Lançamentos ilimitados',
-  'Recorrências (mensal/anual)',
-  'Faturas de cartão + parcelamentos',
-  'Reservar com cascata e projeção',
-  'Devedores',
-  'Dashboard com gráficos e ETA das metas',
-  'Importação de extrato em CSV',
-  'Alertas de pendências',
-  'Backup automático em nuvem',
+const included = [
+  'Grade do ano inteiro',
+  'Recorrências mensais e anuais',
+  'Cartões: à vista e parcelado',
+  'Metas com aporte na grade',
+  'Contas com saldo real',
+  'A receber e estipular gastos',
+  'Dashboard do ano',
+  'Web e app para iPhone',
 ]
 
 function formatBRL(cents: number) {
@@ -75,26 +58,52 @@ export function Pricing() {
       <div className="mx-auto max-w-6xl px-4">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-            Um preço justo.{' '}
-            <span className="text-income">7 dias grátis</span> pra experimentar.
+            <span className="text-income">Grátis</span> pra usar tudo.
           </h2>
           <p className="mt-4 text-balance text-lg text-slate-600">
-            Cancele a qualquer momento. Sem fidelidade. Sem letras miúdas.
+            Todas as funções liberadas, sem cartão. O app se mantém com
+            anúncios; se preferir sem eles, a assinatura é opcional.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Plano grátis */}
+        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border-2 border-income/50 bg-white p-6 shadow-md ring-4 ring-income/10 sm:p-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="text-2xl font-bold">Grátis</h3>
+              <p className="text-sm text-slate-500">Pra sempre, com anúncios</p>
+              <p className="mt-3 text-4xl font-extrabold tabular-nums">R$ 0</p>
+            </div>
+            <Link
+              href={SITE.loginUrl}
+              onClick={() => trackLeadCTA('pricing_free')}
+              className="inline-flex items-center justify-center rounded-lg bg-income px-6 py-3 text-base font-semibold text-white shadow-md hover:bg-emerald-700"
+            >
+              Criar minha conta grátis
+            </Link>
+          </div>
+          <ul className="mt-6 grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
+            {included.map((b) => (
+              <li key={b} className="flex items-start gap-2">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-income" />
+                <span className="text-slate-700">{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Sem anúncios (opcional) */}
+        <div className="mt-16 text-center">
+          <h3 className="text-xl font-bold">Prefere sem anúncios?</h3>
+          <p className="mt-1 text-sm text-slate-600">
+            Assine pelo site e navegue sem nenhum anúncio. Mesmas funções do
+            grátis.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan) => {
-            const monthlyEquivalent = Math.round(
-              plan.price /
-                (plan.id === 'monthly'
-                  ? 1
-                  : plan.id === 'quarterly'
-                    ? 3
-                    : plan.id === 'semiannual'
-                      ? 6
-                      : 12)
-            )
+            const monthlyEquivalent = Math.round(plan.price / plan.months)
             const Badge = plan.badgeIcon
             return (
               <div
@@ -118,21 +127,17 @@ export function Pricing() {
                   </div>
                 )}
 
-                <div>
-                  <h3 className="text-xl font-bold">{plan.name}</h3>
-                  <p className="text-xs text-slate-500">{plan.tagline}</p>
-                </div>
-
-                <div className="mt-4">
+                <h4 className="text-lg font-bold">{plan.name}</h4>
+                <div className="mt-3">
                   <div className="flex items-baseline gap-1">
                     <span className="text-3xl font-extrabold tabular-nums">
                       {formatBRL(monthlyEquivalent)}
                     </span>
                     <span className="text-xs text-slate-500">/mês</span>
                   </div>
-                  {plan.id !== 'monthly' && (
+                  {plan.months > 1 && (
                     <p className="mt-1 text-xs text-slate-500">
-                      {formatBRL(plan.price)} {plan.period}
+                      {formatBRL(plan.price)} a cada {plan.months} meses
                     </p>
                   )}
                   {plan.save > 0 && (
@@ -151,45 +156,20 @@ export function Pricing() {
                       : 'bg-slate-900 text-white hover:bg-slate-800'
                   }`}
                 >
-                  Começar grátis por 7 dias
+                  Tirar os anúncios
                 </Link>
               </div>
             )
           })}
         </div>
 
-        {/* Benefícios compartilhados */}
-        <div className="mt-10 rounded-xl border bg-slate-50 p-6">
-          <p className="mb-4 text-center text-sm font-semibold uppercase tracking-wide text-slate-700">
-            Todos os planos incluem
+        <div className="mx-auto mt-8 flex max-w-2xl items-start justify-center gap-3 text-left text-sm text-slate-600">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+          <p>
+            Assinou e se arrependeu? Você tem <strong>7 dias</strong> pra pedir
+            reembolso integral (CDC, Art. 49). Cancele quando quiser, sem
+            fidelidade.
           </p>
-          <ul className="grid grid-cols-2 gap-y-2 text-sm sm:grid-cols-4">
-            {benefits.map((b) => (
-              <li key={b} className="flex items-start gap-2">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-income" />
-                <span className="text-slate-700">{b}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Selo de garantia — fecha a venda emocionalmente */}
-        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 sm:p-8">
-          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-emerald-100 ring-4 ring-emerald-50">
-              <ShieldCheck className="h-8 w-8 text-emerald-700" />
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-slate-900">
-                Garantia incondicional de 7 dias
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                Pagou e não gostou? Você tem <strong>7 dias</strong> pra pedir reembolso
-                integral via email — sem perguntas, sem complicação. É a lei do
-                consumidor brasileiro (Art. 49 CDC) e a gente respeita à risca.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

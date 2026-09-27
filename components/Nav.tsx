@@ -12,6 +12,9 @@ export function Nav() {
           <Link href="#tour" className="hover:text-slate-900">
             Tour
           </Link>
+          <Link href="#app" className="hover:text-slate-900">
+            App
+          </Link>
           <Link href="#comparacao" className="hover:text-slate-900">
             Compare
           </Link>

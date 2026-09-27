@@ -4,63 +4,63 @@ import {
   CreditCard,
   BarChart3,
   Bell,
-  Upload,
-  PiggyBank,
   Target,
   Users,
-  ReceiptText,
+  Wallet,
+  Calculator,
+  Tags,
 } from 'lucide-react'
 
 const features = [
   {
     icon: Calendar,
     title: 'Grade ano × mês',
-    desc: 'Veja janeiro a dezembro em uma única tela. Projete agora, confirme valores reais quando souber.',
+    desc: 'Janeiro a dezembro numa tela só. Projete agora e confirme o valor real quando pagar ou receber.',
   },
   {
     icon: Repeat,
-    title: 'Recorrências automáticas',
-    desc: 'Aluguel, salário, Netflix… cadastre uma vez e o app gera os 12 meses (ou até quando quiser).',
-  },
-  {
-    icon: ReceiptText,
-    title: 'Faturas de cartão',
-    desc: 'Cada cartão tem fatura mensal projetada (soma das compras) ou manual. Confirma pagamento em 1 clique.',
+    title: 'Recorrências',
+    desc: 'Aluguel, salário, assinaturas, IPVA: cadastre uma vez, mensal ou anual, com início e fim.',
   },
   {
     icon: CreditCard,
-    title: 'Parcelamento + anuidade',
-    desc: 'Compra parcelada vira N lançamentos automáticos. Anuidade do cartão sai do atalho em 5 segundos.',
+    title: 'Cartões e faturas',
+    desc: 'Compras à vista ou parceladas caem na fatura certa pela data de fechamento. Fatura calculada sozinha.',
   },
   {
     icon: Target,
-    title: 'Reservar com regras inteligentes',
-    desc: 'Crie reservas com aporte fixo, % das entradas ou % da sobra. Cascata por prioridade quando enche uma meta.',
+    title: 'Metas na grade',
+    desc: 'Valor-alvo + aporte mensal. O aporte aparece na grade e entra na sobra; veja quando você chega lá.',
   },
   {
-    icon: PiggyBank,
-    title: 'Projeção + ETA da meta',
-    desc: 'Quando você atinge R$ 100k? E se aportar 25% a mais? O app mostra mês a mês.',
-  },
-  {
-    icon: Bell,
-    title: 'Alertas de pendência',
-    desc: 'Atrasados, vence hoje, próximos 7 dias. Lançamentos, faturas e aportes — tudo num lugar só.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Dashboard com gráficos',
-    desc: 'KPIs do ano, evolução mensal, breakdown por categoria, resumo das reservas. Tudo em um clique.',
-  },
-  {
-    icon: Upload,
-    title: 'Importação CSV',
-    desc: 'Cole o extrato do banco e categorize de uma vez. Sem digitar lançamento por lançamento.',
+    icon: Wallet,
+    title: 'Contas',
+    desc: 'Saldo real de cada conta, só com o que já foi pago ou recebido. Ajuste o saldo quando precisar.',
   },
   {
     icon: Users,
-    title: 'Devedores',
-    desc: 'Quem te deve, quanto e quando. Confirmar pagamento já vira entrada na grade.',
+    title: 'A receber',
+    desc: 'Quem te deve, em quantas parcelas, e o que já entrou, inclusive recebimentos parciais.',
+  },
+  {
+    icon: Calculator,
+    title: 'Estipular gastos',
+    desc: 'Mínimo, média e máximo de mercado, combustível e outros gastos que variam. Pode entrar na projeção.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Dashboard do ano',
+    desc: 'Sobra do ano, taxa de poupança, média mensal e gastos por tipo, com seletor de ano.',
+  },
+  {
+    icon: Bell,
+    title: 'Alertas e lembretes',
+    desc: 'Cores de atrasado, vence hoje e vence na semana. No iPhone, lembretes pra não esquecer as contas.',
+  },
+  {
+    icon: Tags,
+    title: 'Tipos de gasto',
+    desc: 'Marque lançamentos como Mercado, Transporte, Casa… (quantos quiser) e veja pra onde vai o dinheiro.',
   },
 ]
 
@@ -74,8 +74,8 @@ export function Features() {
             <span className="text-income">E muito mais.</span>
           </h2>
           <p className="mt-4 text-balance text-lg text-slate-600">
-            Os recursos foram desenhados a partir de planilhas reais de
-            controle anual. Nada faltando, sem fricção de configuração.
+            Pensado a partir de planilhas reais de controle anual. E tudo
+            isso é grátis.
           </p>
         </div>
 
