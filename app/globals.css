@@ -13,3 +13,49 @@
     @apply bg-white text-slate-900 antialiased;
   }
 }
+
+/* Tipografia das páginas legais (sem @tailwindcss/typography). */
+@layer components {
+  .legal {
+    @apply text-[15px] leading-relaxed text-slate-700;
+  }
+  .legal > * + * {
+    @apply mt-4;
+  }
+  .legal h2 {
+    @apply mt-10 text-xl font-bold tracking-tight text-slate-900;
+  }
+  .legal h3 {
+    @apply mt-6 text-base font-semibold text-slate-900;
+  }
+  .legal ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .legal a {
+    @apply font-medium text-emerald-700 underline underline-offset-2;
+  }
+  .legal strong {
+    @apply font-semibold text-slate-900;
+  }
+  .legal code {
+    @apply rounded bg-slate-100 px-1 py-0.5 text-[13px] text-slate-800;
+  }
+  .legal hr {
+    @apply my-8 border-slate-200;
+  }
+  .legal-table {
+    @apply overflow-x-auto rounded-lg border;
+  }
+  .legal-table table {
+    @apply w-full min-w-[480px] border-collapse text-sm;
+  }
+  .legal-table th {
+    @apply border-b bg-slate-50 px-3 py-2 text-left font-semibold text-slate-900;
+  }
+  .legal-table td {
+    @apply border-b px-3 py-2 align-top;
+  }
+  .legal-table tr:last-child td {
+    @apply border-b-0;
+  }
+}

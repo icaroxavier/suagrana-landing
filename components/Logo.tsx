@@ -11,6 +11,8 @@ interface LogoProps {
   /** Envolver num <Link href="/">. Default true. */
   asLink?: boolean
   className?: string
+  /** Classes extras do nome (ex.: esconder em telas muito estreitas). */
+  wordmarkClassName?: string
 }
 
 const sizeMap: Record<LogoSize, { icon: number; text: string; gap: string; rounded: string }> = {
@@ -34,13 +36,18 @@ export function Logo({
   size = 'sm',
   withWordmark = true,
   asLink = true,
+  wordmarkClassName = '',
   className = '',
 }: LogoProps) {
   const s = sizeMap[size]
   const content = (
     <div className={`flex items-center ${s.gap} ${className}`}>
       <LogoIcon size={s.icon} rounded={s.rounded} />
-      {withWordmark && <span className={s.text}>{SITE.name}</span>}
+      {withWordmark && (
+        <span className={`whitespace-nowrap ${s.text} ${wordmarkClassName}`}>
+          {SITE.name}
+        </span>
+      )}
     </div>
   )
   if (!asLink) return content

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { IphoneAvailability } from '@/components/AppStoreBadge'
+import { SITE } from '@/lib/site'
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
@@ -21,7 +22,8 @@ const faqs: { q: string; a: ReactNode }[] = [
       <>
         Sim. Funciona no navegador de qualquer celular, sem instalar nada, e{' '}
         <IphoneAvailability />, com lembretes pra não esquecer as contas. É a
-        mesma conta na web e no app. Android está no roadmap.
+        mesma conta na web e no app. No Android, o app está em teste na
+        Google Play e chega em breve; até lá, use pelo navegador do celular.
       </>
     ),
   },
@@ -31,11 +33,11 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Posso apagar minha conta?',
-    a: 'Pode, direto no app: Minha conta → Privacidade e meus dados → Excluir minha conta. A exclusão apaga a conta e todos os seus dados na hora (LGPD, Art. 18). Se quiser uma cópia dos seus dados antes, peça pelo e-mail privacidade@suagrana.com.',
+    a: 'Pode, direto no app: Meu perfil → Excluir minha conta. A exclusão apaga a conta e todos os seus dados na hora (LGPD, Art. 18). Quer uma cópia antes? Em Meu perfil → Exportar meus dados você baixa tudo num arquivo, na hora. Outras solicitações sobre seus dados: privacidade@suagrana.com.',
   },
   {
-    q: 'Posso usar com mais de uma pessoa? (família/casal)',
-    a: 'Hoje cada conta é individual; casais costumam usar uma conta cada. Contas compartilhadas estão no roadmap.',
+    q: 'Dá pra separar pessoal e empresa? E usar em casal?',
+    a: 'Dá pra separar, sim: com os Espaços você cria várias grades isoladas na mesma conta (por exemplo, uma pessoal e uma da empresa/PJ), de graça e sem limite. Compartilhar um espaço com outra pessoa ainda não existe; hoje casais costumam usar uma conta cada.',
   },
   {
     q: 'Por que usar se eu já tenho uma planilha?',
@@ -58,12 +60,21 @@ export function FAQ() {
           <p className="mt-3 text-base text-slate-600">
             Não achou a sua?{' '}
             <a
-              href="https://wa.me/5585998164001"
+              href={SITE.whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-semibold text-emerald-700 hover:underline"
             >
               Manda no WhatsApp
             </a>{' '}
-            — respondo eu mesmo.
+            ou escreve pra{' '}
+            <a
+              href={`mailto:${SITE.contactEmail}`}
+              className="font-semibold text-emerald-700 hover:underline"
+            >
+              {SITE.contactEmail}
+            </a>
+            . Quem responde é gente, não robô.
           </p>
         </div>
         <div className="mt-10 space-y-3">
@@ -72,9 +83,12 @@ export function FAQ() {
               key={item.q}
               className="group rounded-lg border bg-white px-5 py-4 transition-colors hover:border-slate-300"
             >
-              <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold text-slate-900">
+              <summary className="-mx-5 -my-4 flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
                 {item.q}
-                <span className="text-slate-400 transition-transform group-open:rotate-45">
+                <span
+                  aria-hidden
+                  className="text-xl leading-none text-slate-400 transition-transform group-open:rotate-45"
+                >
                   +
                 </span>
               </summary>

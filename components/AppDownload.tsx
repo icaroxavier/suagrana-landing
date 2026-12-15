@@ -42,7 +42,7 @@ export function AppDownload() {
             <AppStoreBadge height={52} />
             <Link
               href={SITE.loginUrl}
-              className="text-sm font-semibold text-emerald-700 hover:underline"
+              className="inline-flex min-h-10 items-center px-1 text-sm font-semibold text-emerald-700 hover:underline"
             >
               ou use no navegador →
             </Link>

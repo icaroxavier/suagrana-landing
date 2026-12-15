@@ -4,79 +4,184 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Cookie } from 'lucide-react'
 
-import { readConsent, writeConsent } from '@/lib/metaPixel'
+import {
+  clearMarketingCookies,
+  onOpenCookiePreferences,
+  readConsent,
+  writeConsent,
+} from '@/lib/consent'
 
 /**
- * Banner LGPD minimo pra landing.
+ * Banner de cookies da landing — mesmo modelo do banner do app (Guia de
+ * cookies da ANPD, out/2022):
  *
- * Categorias:
- *   - necessarios: sempre on (sessao, preferencias do banner)
- *   - marketing: opt-in (Meta Pixel pra medir resultados de anuncios)
+ *  1. Três botões com o MESMO peso visual: "Apenas necessários",
+ *     "Personalizar"/"Salvar preferências" e "Aceitar todos".
+ *  2. Granular: Análise e Marketing com escolha separada, desligados por
+ *     padrão. Necessários sempre ligados.
+ *  3. Nada opcional carrega antes da escolha (ver ConsentedAnalytics e
+ *     MetaPixel). Reabre pelo "Gerenciar cookies" do rodapé.
  *
- * Sem analytics aqui (a landing ja usa Vercel Analytics que e anonimo
- * agregado, OK por interesse legitimo Art. 7 IX LGPD).
- *
- * 'Aceitar todos' e 'Recusar opcionais' tem MESMO destaque visual
- * (sem dark pattern - guia ANPD out/2022).
+ * Compacto no celular: as categorias só aparecem em "Personalizar".
  */
 export function CookieBanner() {
   const [open, setOpen] = useState(false)
+  const [custom, setCustom] = useState(false)
+  const [analytics, setAnalytics] = useState(false)
+  const [marketing, setMarketing] = useState(false)
 
   useEffect(() => {
-    // 1a visita: abre o banner
-    if (!readConsent()) setOpen(true)
+    const current = readConsent()
+    if (!current) {
+      setOpen(true)
+    } else {
+      setAnalytics(current.analytics)
+      setMarketing(current.marketing)
+      // Cookie do Pixel que sobrou de outra visita/versão, sem permissão.
+      if (!current.marketing) clearMarketingCookies()
+    }
+    return onOpenCookiePreferences(() => {
+      const c = readConsent()
+      setAnalytics(c?.analytics ?? false)
+      setMarketing(c?.marketing ?? false)
+      setCustom(true)
+      setOpen(true)
+    })
   }, [])
 
-  function acceptAll() {
-    writeConsent(true)
-    setOpen(false)
-  }
-  function rejectOptionals() {
-    writeConsent(false)
+  function commit(choice: { analytics: boolean; marketing: boolean }) {
+    writeConsent(choice)
+    setAnalytics(choice.analytics)
+    setMarketing(choice.marketing)
+    setCustom(false)
     setOpen(false)
   }
 
   if (!open) return null
 
+  const btn =
+    'min-h-10 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs leading-tight sm:text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600'
+
   return (
     <div
       role="dialog"
-      aria-label="Preferencias de cookies"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-xl border bg-white p-4 shadow-2xl shadow-emerald-900/10 sm:inset-x-auto sm:right-4 sm:bottom-4"
+      aria-label="Preferências de cookies"
+      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-lg rounded-xl border bg-white p-4 shadow-2xl shadow-emerald-900/10 sm:inset-x-auto sm:bottom-4 sm:right-4"
     >
       <div className="flex items-start gap-3">
-        <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-        <div className="flex-1">
+        <Cookie
+          className="mt-0.5 hidden h-5 w-5 shrink-0 text-emerald-600 sm:block"
+          aria-hidden
+        />
+        <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-slate-900">Sobre cookies</p>
           <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            Usamos cookies <strong>necessarios</strong> para o site
-            funcionar e cookies de <strong>marketing</strong> (Meta Pixel)
-            para medir a eficacia dos nossos anuncios — somente se voce
-            permitir.{' '}
+            Usamos o <strong>necessário</strong> pro site funcionar. Medição de
+            uso (<strong>análise</strong>) e de anúncios (
+            <strong>marketing</strong>, Meta Pixel) só com a sua permissão.{' '}
             <Link
-              href="/cookies"
-              className="font-medium text-emerald-700 underline-offset-2 hover:underline"
+              href="/cookies/"
+              className="font-medium text-emerald-700 underline underline-offset-2"
             >
-              Politica de Cookies
+              Política de Cookies
             </Link>
             .
           </p>
+
+          {custom && (
+            <fieldset className="mt-3 space-y-2 rounded-md border bg-slate-50 p-2.5">
+              <legend className="sr-only">Categorias de cookies</legend>
+              <Row
+                label="Necessários"
+                hint="Guardam esta escolha. Sempre ativos."
+                checked
+                disabled
+              />
+              <Row
+                label="Análise"
+                hint="Vercel Analytics e Speed Insights: visitas e desempenho, de forma agregada."
+                checked={analytics}
+                onChange={setAnalytics}
+              />
+              <Row
+                label="Marketing"
+                hint="Meta Pixel (Facebook/Instagram): mede o resultado dos nossos anúncios."
+                checked={marketing}
+                onChange={setMarketing}
+              />
+            </fieldset>
+          )}
         </div>
       </div>
-      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:gap-2">
+
+      {/* Mesmo peso visual nos três (sem botão "puxando" o aceite). */}
+      <div className="mt-3 grid grid-cols-3 gap-2">
         <button
-          onClick={rejectOptionals}
-          className="flex-1 rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+          type="button"
+          className={btn}
+          onClick={() => commit({ analytics: false, marketing: false })}
         >
-          Apenas necessarios
+          Apenas necessários
         </button>
+        {custom ? (
+          <button
+            type="button"
+            className={btn}
+            onClick={() => commit({ analytics, marketing })}
+          >
+            Salvar preferências
+          </button>
+        ) : (
+          <button
+            type="button"
+            className={btn}
+            onClick={() => setCustom(true)}
+          >
+            Personalizar
+          </button>
+        )}
         <button
-          onClick={acceptAll}
-          className="flex-1 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+          type="button"
+          className={btn}
+          onClick={() => commit({ analytics: true, marketing: true })}
         >
           Aceitar todos
         </button>
       </div>
     </div>
+  )
+}
+
+function Row({
+  label,
+  hint,
+  checked,
+  onChange,
+  disabled = false,
+}: {
+  label: string
+  hint: string
+  checked: boolean
+  onChange?: (v: boolean) => void
+  disabled?: boolean
+}) {
+  return (
+    <label
+      className={`flex min-h-10 items-start gap-2.5 text-xs ${disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}`}
+    >
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange?.(e.target.checked)}
+        className="mt-0.5 h-4 w-4 shrink-0 accent-emerald-600"
+      />
+      <span className="min-w-0">
+        <span className="block font-medium text-slate-900">{label}</span>
+        <span className="block text-[11px] leading-snug text-slate-500">
+          {hint}
+        </span>
+      </span>
+    </label>
   )
 }

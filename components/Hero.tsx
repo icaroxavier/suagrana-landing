@@ -6,7 +6,7 @@ import { ArrowRight, ShieldCheck, Smartphone, Lock } from 'lucide-react'
 import { SITE } from '@/lib/site'
 import { trackLeadCTA } from '@/lib/metaPixel'
 import { AppStoreBadge } from '@/components/AppStoreBadge'
-import { BrowserShot } from '@/components/Screenshot'
+import { HeroShot } from '@/components/Screenshot'
 
 /**
  * Hero da landing:
@@ -70,10 +70,10 @@ export function Hero() {
           </div>
 
           {/* ───── Screenshot real da grade ───── */}
-          <BrowserShot
-            src="/screenshots/desktop-grade.jpg"
+          <HeroShot
+            desktopSrc="/screenshots/desktop-grade.jpg"
+            mobileSrc="/screenshots/mobile-grade.jpg"
             alt="Grade do Sua Grana: entradas, saídas e sobra de janeiro a dezembro numa tela só"
-            priority
           />
         </div>
       </div>

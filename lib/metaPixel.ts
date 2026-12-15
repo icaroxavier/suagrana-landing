@@ -11,37 +11,7 @@
  * a jornada inteira (visita landing -> click CTA -> signup -> subscribe).
  */
 
-const STORAGE_KEY = 'suagrana-landing-consent'
-
-interface Consent {
-  necessary: true
-  marketing: boolean
-  decided_at: string
-}
-
-export function readConsent(): Consent | null {
-  if (typeof window === 'undefined') return null
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return null
-    return JSON.parse(raw) as Consent
-  } catch {
-    return null
-  }
-}
-
-export function writeConsent(marketing: boolean): void {
-  if (typeof window === 'undefined') return
-  const c: Consent = {
-    necessary: true,
-    marketing,
-    decided_at: new Date().toISOString(),
-  }
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(c))
-  window.dispatchEvent(
-    new CustomEvent('suagrana:consent:changed', { detail: c }),
-  )
-}
+import { readConsent } from '@/lib/consent'
 
 declare global {
   interface Window {
@@ -114,7 +84,16 @@ export function trackLeadCTA(source: string): void {
   trackMetaEvent('Lead', { content_name: source })
 }
 
+/**
+ * Reage a uma mudança de consentimento: liga o Pixel se marketing foi
+ * aceito; se foi recusado depois de ligado, revoga (o Pixel para de enviar
+ * eventos e de gravar cookies) — os cookies já são apagados em writeConsent.
+ */
 export function refreshMetaPixelConsent(): void {
-  if (initialized) return
-  initMetaPixel()
+  if (readConsent()?.marketing === true) {
+    if (initialized) window.fbq?.('consent', 'grant')
+    else initMetaPixel()
+    return
+  }
+  if (initialized) window.fbq?.('consent', 'revoke')
 }

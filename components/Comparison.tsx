@@ -41,11 +41,22 @@ export function Comparison() {
           </p>
         </div>
 
-        <div className="mt-12 overflow-x-auto rounded-xl border bg-white shadow-sm">
-          <table className="w-full text-sm">
+        {/* No celular a tabela rola de lado: aviso + sombra na borda direita
+            e a coluna "Recurso" fixa, pra ficar claro que há mais colunas. */}
+        <p className="mt-10 text-center text-xs font-medium text-slate-500 md:hidden">
+          Deslize a tabela para o lado para ver todas as colunas →
+        </p>
+        <div className="relative mt-3 md:mt-12">
+          <div
+            className="overflow-x-auto rounded-xl border bg-white shadow-sm"
+            tabIndex={0}
+            role="region"
+            aria-label="Tabela comparativa (role para o lado)"
+          >
+          <table className="w-full min-w-[620px] text-sm">
             <thead>
               <tr className="border-b bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
-                <th className="px-4 py-3 text-left font-semibold">Recurso</th>
+                <th className="sticky left-0 z-10 bg-slate-50 px-4 py-3 text-left font-semibold">Recurso</th>
                 <th className="px-3 py-3 text-center font-bold text-emerald-700">Sua Grana</th>
                 <th className="px-3 py-3 text-center font-semibold">Mobills</th>
                 <th className="px-3 py-3 text-center font-semibold">Organizze</th>
@@ -58,7 +69,9 @@ export function Comparison() {
                   key={row.feature}
                   className={`border-b last:border-b-0 ${i % 2 === 0 ? 'bg-white' : 'bg-slate-50/40'}`}
                 >
-                  <td className="px-4 py-3 text-left font-medium text-slate-800">
+                  <td
+                    className={`sticky left-0 z-10 max-w-[150px] px-4 py-3 text-left font-medium text-slate-800 sm:max-w-none ${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}
+                  >
                     {row.feature}
                   </td>
                   <Cell value={row.suaGrana} highlight />
@@ -69,6 +82,11 @@ export function Comparison() {
               ))}
             </tbody>
           </table>
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-px right-px w-10 rounded-r-xl bg-gradient-to-l from-slate-900/10 to-transparent md:hidden"
+          />
         </div>
 
         <p className="mt-4 text-center text-xs text-slate-500">

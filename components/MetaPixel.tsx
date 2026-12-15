@@ -8,6 +8,7 @@ import {
   refreshMetaPixelConsent,
   trackMetaEvent,
 } from '@/lib/metaPixel'
+import { CONSENT_CHANGED } from '@/lib/consent'
 
 /**
  * Monta o Meta Pixel na landing e dispara PageView a cada mudanca de rota.
@@ -29,9 +30,9 @@ export function MetaPixel() {
 
   useEffect(() => {
     const onChange = () => refreshMetaPixelConsent()
-    window.addEventListener('suagrana:consent:changed', onChange)
+    window.addEventListener(CONSENT_CHANGED, onChange)
     return () =>
-      window.removeEventListener('suagrana:consent:changed', onChange)
+      window.removeEventListener(CONSENT_CHANGED, onChange)
   }, [])
 
   return null
