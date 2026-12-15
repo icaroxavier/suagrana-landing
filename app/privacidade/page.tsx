@@ -181,9 +181,6 @@ export default function Page() {
           ou criou a conta, para medir nossos anúncios. Nunca dados
           financeiros.
         </li>
-        <li>
-          <strong>Google reCAPTCHA</strong> (se aplicável) — anti-fraude
-        </li>
       </ul>
       <p>
         Não vendemos seus dados. Não os usamos para enriquecer perfil de
