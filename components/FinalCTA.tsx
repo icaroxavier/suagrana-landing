@@ -27,7 +27,7 @@ export function FinalCTA() {
 
         <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-relaxed text-slate-600">
           Cadastre suas recorrências e o app monta o ano inteiro pra você. Sem
-          planilha, sem fórmula e sem pagar nada.
+          planilha e sem fórmula. Os primeiros 7 dias são de teste.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -36,7 +36,7 @@ export function FinalCTA() {
             onClick={() => trackLeadCTA('final_cta')}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-emerald-200/50 transition-all hover:bg-emerald-700 hover:shadow-xl"
           >
-            Criar minha conta grátis
+            Testar por 7 dias
             <ArrowRight className="h-5 w-5" />
           </Link>
           <AppStoreBadge height={56} />
@@ -45,11 +45,11 @@ export function FinalCTA() {
         <ul className="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-600">
           <li className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            Grátis pra usar tudo
+            7 dias sem pagar
           </li>
           <li className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            Sem cartão no cadastro
+            Cancele quando quiser
           </li>
           <li className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
@@ -58,9 +58,9 @@ export function FinalCTA() {
         </ul>
 
         <p className="mt-4 text-xs text-slate-500">
-          Quer sem anúncios? Assinatura opcional a partir de{' '}
-          <strong className="text-slate-700">R$ 14,99/mês</strong> no plano
-          anual.
+          Depois do teste, <strong className="text-slate-700">R$ 49,90</strong>{' '}
+          por mês ou <strong className="text-slate-700">R$ 399,90</strong> por
+          ano.
         </p>
       </div>
     </section>

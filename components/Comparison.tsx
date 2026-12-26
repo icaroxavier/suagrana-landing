@@ -16,7 +16,7 @@ const rows: Row[] = [
   { feature: 'Alertas de pendências (atrasado, vence hoje, próximos)', suaGrana: true, mobills: true, organizze: true, planilha: false },
   { feature: 'Metas com aporte dentro do planejamento do mês', suaGrana: true, mobills: '?', organizze: '?', planilha: '⚠️ manual' },
   { feature: 'Dashboard de projeção do ano', suaGrana: true, mobills: '⚠️ só mês', organizze: '⚠️ só mês', planilha: false },
-  { feature: 'Todas as funções liberadas no plano grátis', suaGrana: '✓ com anúncios', mobills: '?', organizze: '?', planilha: true },
+  { feature: 'Um plano só, com todas as funções e sem anúncios', suaGrana: true, mobills: '?', organizze: '?', planilha: true },
   { feature: 'LGPD + criptografia + opt-in granular', suaGrana: true, mobills: '?', organizze: '?', planilha: false },
 ]
 

@@ -5,12 +5,12 @@ import { SITE } from '@/lib/site'
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
-    q: 'É grátis mesmo?',
-    a: 'Sim. Todas as funções ficam liberadas sem pagar nada e sem cadastrar cartão. O app se mantém com anúncios. Se preferir usar sem anúncios, existe uma assinatura opcional a partir de R$ 14,99/mês no plano anual, e ela não libera nada a mais: só tira os anúncios.',
+    q: 'Quanto custa?',
+    a: 'É um plano só, com todas as funções e sem anúncios: R$ 49,90 por mês ou R$ 399,90 por ano (cerca de R$ 33,33 por mês). Os primeiros 7 dias são de teste: você cadastra uma forma de pagamento e só é cobrado quando o teste termina. Se cancelar antes, não paga nada.',
   },
   {
     q: 'E se eu assinar e me arrepender?',
-    a: 'Você tem 7 dias pra pedir reembolso integral, sem precisar justificar (CDC, Art. 49). Depois disso, dá pra cancelar a qualquer momento em Meu perfil → Gerenciar, e você continua sem anúncios até o fim do período já pago.',
+    a: 'Você tem 7 dias pra pedir reembolso integral, sem precisar justificar (CDC, Art. 49). Depois disso, dá pra cancelar a qualquer momento em Meu perfil, e você continua usando até o fim do período já pago. Quem assina pelo aplicativo cancela e pede reembolso na própria loja (App Store ou Google Play).',
   },
   {
     q: 'Qual a diferença pro Mobills / Organizze?',
@@ -29,7 +29,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Meus dados financeiros estão seguros?',
-    a: 'Sim. Os dados ficam em bancos PostgreSQL gerenciados, com criptografia em trânsito (TLS) e em repouso, e cada acesso é validado pela sua sessão: uma conta nunca enxerga os dados de outra. Pagamentos da assinatura passam pela Stripe; o número do cartão nunca passa pelos nossos servidores. Seguimos a LGPD, com consentimento separado pra cookies de análise e marketing.',
+    a: 'Sim. Os dados ficam em bancos PostgreSQL gerenciados, com criptografia em trânsito (TLS) e em repouso, e cada acesso é validado pela sua sessão: uma conta nunca enxerga os dados de outra. Pagamentos da assinatura passam pela Stripe, pela Apple ou pelo Google; o número do cartão nunca passa pelos nossos servidores. Seguimos a LGPD, com consentimento separado pra cookies de análise e marketing.',
   },
   {
     q: 'Posso apagar minha conta?',
@@ -37,11 +37,11 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Dá pra separar pessoal e empresa? E usar em casal?',
-    a: 'Dá pra separar, sim: com os Espaços você cria várias grades isoladas na mesma conta (por exemplo, uma pessoal e uma da empresa/PJ), de graça e sem limite. Compartilhar um espaço com outra pessoa ainda não existe; hoje casais costumam usar uma conta cada.',
+    a: 'Dá pra separar, sim: com os Espaços você cria várias grades isoladas na mesma conta (por exemplo, uma pessoal e uma da empresa/PJ), sem custo extra e sem limite. Compartilhar um espaço com outra pessoa ainda não existe; hoje casais costumam usar uma conta cada.',
   },
   {
     q: 'Por que usar se eu já tenho uma planilha?',
-    a: 'Planilha quebra com uma fórmula errada, não avisa o que está pra vencer, não calcula a fatura do cartão sozinha e é ruim de usar no celular. E ainda toma 1 a 2 horas por mês pra manter. O Sua Grana faz tudo isso e é grátis.',
+    a: 'Planilha quebra com uma fórmula errada, não avisa o que está pra vencer, não calcula a fatura do cartão sozinha e é ruim de usar no celular. E ainda toma 1 a 2 horas por mês pra manter. O Sua Grana faz tudo isso por você, e dá pra testar por 7 dias antes de pagar.',
   },
   {
     q: 'É confiável? Vocês são uma empresa?',

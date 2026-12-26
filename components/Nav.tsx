@@ -36,7 +36,7 @@ export function Nav() {
             href={SITE.loginUrl}
             className="inline-flex min-h-10 items-center gap-1 whitespace-nowrap rounded-lg bg-income px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 sm:px-4"
           >
-            Começar grátis
+            Testar 7 dias
           </Link>
         </div>
       </div>

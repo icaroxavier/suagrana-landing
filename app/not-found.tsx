@@ -25,7 +25,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-balance text-base text-slate-600">
           O link pode estar errado ou desatualizado. Volte pro início ou entre
-          direto no app, que é grátis.
+          direto no app.
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
           <Link

@@ -75,7 +75,7 @@ export function Features() {
           </h2>
           <p className="mt-4 text-balance text-lg text-slate-600">
             Pensado a partir de planilhas reais de controle anual. E tudo
-            isso é grátis.
+            isso num plano só.
           </p>
         </div>
 

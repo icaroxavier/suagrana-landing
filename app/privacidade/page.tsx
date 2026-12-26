@@ -70,7 +70,7 @@ export default function Page() {
           <tr>
             <td>Dados de assinatura</td>
             <td>Status, plano, datas de início/fim</td>
-            <td>Stripe (operador)</td>
+            <td>Stripe, Apple, Google e RevenueCat (operadores)</td>
           </tr>
           <tr>
             <td>Dados de pagamento</td>
@@ -88,6 +88,14 @@ export default function Page() {
               Endereço IP, User-Agent, logs de acesso, identificador de sessão
             </td>
             <td>Automaticamente ao acessar</td>
+          </tr>
+          <tr>
+            <td>Registro de uso</td>
+            <td>
+              Dias em que você usou o app e a plataforma (web, iOS ou Android).
+              Não registramos o que você fez nem quais telas abriu
+            </td>
+            <td>Automaticamente ao usar</td>
           </tr>
           <tr>
             <td>Cookies e similares</td>
@@ -133,6 +141,19 @@ export default function Page() {
             <td>Consentimento ou execução de contrato</td>
           </tr>
           <tr>
+            <td>
+              Medir quantas pessoas usam o app (contas novas, usuários ativos)
+            </td>
+            <td>Legítimo interesse (Art. 7º, IX)</td>
+          </tr>
+          <tr>
+            <td>
+              Consultar e corrigir seu cadastro e sua assinatura quando
+              necessário (nossa equipe, com registro de cada alteração)
+            </td>
+            <td>Execução de contrato (Art. 7º, V)</td>
+          </tr>
+          <tr>
             <td>Analytics (Vercel Analytics, Speed Insights)</td>
             <td>Consentimento (Art. 7º, I)</td>
           </tr>
@@ -167,6 +188,15 @@ export default function Page() {
           (Irlanda/EUA)
         </li>
         <li>
+          <strong>Apple</strong> e <strong>Google</strong> — cobrança de quem
+          assina pelo aplicativo (App Store e Google Play)
+        </li>
+        <li>
+          <strong>RevenueCat</strong> — confere as assinaturas feitas nas lojas;
+          recebe só o código interno da sua conta e os dados da compra (Estados
+          Unidos)
+        </li>
+        <li>
           <strong>Resend</strong> — envio de e-mails do serviço, como
           confirmação de cadastro e redefinição de senha (Estados Unidos)
         </li>
@@ -185,10 +215,6 @@ export default function Page() {
       <p>
         Não vendemos seus dados. Não os usamos para enriquecer perfil de
         marketing de terceiros. Não os enviamos para corretores de dados.
-      </p>
-      <p>
-        Os anúncios do plano grátis são exibidos pelo próprio app: não
-        compartilhamos seus dados com anunciantes.
       </p>
 
       <h2>5. Transferência internacional</h2>
@@ -215,6 +241,10 @@ export default function Page() {
           pagamento (obrigação fiscal — Stripe e nossas obrigações
           tributárias), 6 meses para logs técnicos de segurança, e
           imediatamente para o restante.
+        </li>
+        <li>
+          <strong>Registro de uso</strong> (dias de acesso): 400 dias, ou até
+          você excluir a conta.
         </li>
         <li>
           <strong>Registros de consentimento</strong>: pelo prazo prescricional

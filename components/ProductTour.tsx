@@ -139,11 +139,11 @@ export function ProductTour() {
             href={SITE.loginUrl}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-6 py-3 text-base font-semibold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg"
           >
-            Criar minha conta grátis
+            Testar por 7 dias
             <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="mt-3 text-xs text-slate-500">
-            Sem cartão. Sem fidelidade.
+            Tudo incluído. Sem fidelidade.
           </p>
         </div>
       </div>

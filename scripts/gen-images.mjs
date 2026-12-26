@@ -34,8 +34,8 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
   <text x="80" y="370" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="66" font-weight="800" fill="${GREEN}">sobrar em dezembro?</text>
   <text x="80" y="450" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="32" fill="#475569">Os 12 meses do seu ano em uma tela: entradas, saídas,</text>
   <text x="80" y="494" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="32" fill="#475569">cartões, metas e quanto sobra no fim.</text>
-  <rect x="80" y="528" width="330" height="52" rx="26" fill="${DARK}"/>
-  <text x="245" y="563" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="26" font-weight="700" fill="#fff">Grátis · suagrana.com</text>
+  <rect x="80" y="528" width="440" height="52" rx="26" fill="${DARK}"/>
+  <text x="300" y="563" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="26" font-weight="700" fill="#fff">Teste por 7 dias · suagrana.com</text>
 </svg>`
 
 async function png(svg, out) {

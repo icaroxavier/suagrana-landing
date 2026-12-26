@@ -23,7 +23,7 @@ import { Footer } from '@/components/Footer'
  *  6. HowItWorks      → 3 passos simples
  *  7. Comparison      → vs Mobills/Organizze/planilha
  *  8. Features        → varredura de tudo que tem
- *  9. Pricing         → grátis + assinatura opcional sem anúncios
+ *  9. Pricing         → um plano só (mensal ou anual), 7 dias de teste
  * 10. FAQ             → fecha objeções restantes
  * 11. FinalCTA        → último empurrão + selos
  */
