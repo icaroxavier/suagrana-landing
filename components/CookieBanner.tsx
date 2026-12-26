@@ -33,6 +33,9 @@ export function CookieBanner() {
   useEffect(() => {
     const current = readConsent()
     if (!current) {
+      // A escolha só existe no localStorage: o HTML estático sai sem banner e
+      // ele abre depois da hidratação. Ler antes daria erro de hidratação.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setOpen(true)
     } else {
       setAnalytics(current.analytics)

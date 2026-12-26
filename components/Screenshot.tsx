@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- export estático: <img>/<picture> puros */
-
 /**
  * Molduras das screenshots REAIS do app (public/screenshots, capturadas da
  * conta de demonstração). Cada JPG tem versões WebP menores geradas por

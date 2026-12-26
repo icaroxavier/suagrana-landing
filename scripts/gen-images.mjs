@@ -8,8 +8,9 @@
  *   - public/screenshots/*-{480,720,960,1440}.webp  versões menores dos prints
  *
  * Rodar à mão quando mudar logo/prints: `node scripts/gen-images.mjs [marca|og|prints]`
- * (sem argumento gera tudo). O texto do og.png usa a fonte Segoe UI do sistema:
- * gerar numa máquina sem ela muda a letra. A logo vem de `lib/logo-mark.mjs`.
+ * (sem argumento gera marca e prints). O og.png só sai pedindo `og`: o texto
+ * usa a fonte Segoe UI do sistema, e numa máquina sem ela a letra muda.
+ * A logo vem de `lib/logo-mark.mjs`.
  * Os arquivos gerados são versionados (o build da Vercel não roda isto).
  */
 import { readdirSync, writeFileSync } from 'node:fs'
@@ -71,7 +72,7 @@ async function ico(sizes, out) {
 const only = process.argv[2]
 const wants = (step) => !only || only === step
 
-if (wants('og')) await png(ogSvg, 'public/og.png')
+if (only === 'og') await png(ogSvg, 'public/og.png')
 
 if (wants('marca')) {
   writeFileSync('public/favicon.svg', logoMarkSvg() + '\n')
