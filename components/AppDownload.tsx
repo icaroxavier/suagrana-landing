@@ -41,7 +41,7 @@ export function AppDownload() {
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <AppStoreBadge height={52} />
             <Link
-              href={SITE.loginUrl}
+              href={SITE.signupUrl}
               className="inline-flex min-h-10 items-center px-1 text-sm font-semibold text-emerald-700 hover:underline"
             >
               ou use no navegador →
@@ -52,7 +52,7 @@ export function AppDownload() {
         <div className="grid grid-cols-3 items-end gap-3 sm:gap-5">
           <PhoneShot
             src="/screenshots/mobile-dashboard.jpg"
-            alt="Dashboard no celular"
+            alt="Resumo do ano no celular"
             className="translate-y-6"
           />
           <PhoneShot src="/screenshots/mobile-grade.jpg" alt="Visão do mês no celular" />

@@ -9,6 +9,11 @@ import {
   Wallet,
   Calculator,
   Tags,
+  Briefcase,
+  Home,
+  Layers,
+  NotebookPen,
+  LayoutGrid,
 } from 'lucide-react'
 
 const features = [
@@ -20,7 +25,7 @@ const features = [
   {
     icon: Repeat,
     title: 'Recorrências',
-    desc: 'Aluguel, salário, assinaturas, IPVA: cadastre uma vez, mensal ou anual, com início e fim.',
+    desc: 'Aluguel, salário, assinaturas, IPVA: cadastre uma vez. Repete por semana, quinzena, mês, ano ou nos dias que você escolher.',
   },
   {
     icon: CreditCard,
@@ -49,7 +54,7 @@ const features = [
   },
   {
     icon: BarChart3,
-    title: 'Dashboard do ano',
+    title: 'Resumo do ano',
     desc: 'Sobra do ano, taxa de poupança, média mensal e gastos por tipo, com seletor de ano.',
   },
   {
@@ -61,6 +66,31 @@ const features = [
     icon: Tags,
     title: 'Tipos de gasto',
     desc: 'Marque lançamentos como Mercado, Transporte, Casa… (quantos quiser) e veja pra onde vai o dinheiro.',
+  },
+  {
+    icon: Briefcase,
+    title: 'Salário CLT',
+    desc: 'Informe o bruto e veja o líquido de cada mês, com INSS, IR, férias, 13º e adiantamento.',
+  },
+  {
+    icon: Home,
+    title: 'Aluguel e financiamento',
+    desc: 'Aluguel com reajuste por IPCA ou IGP-M e financiamento pela tabela SAC ou Price, parcela a parcela.',
+  },
+  {
+    icon: NotebookPen,
+    title: 'Anotar gastos',
+    desc: 'Cadernos por assunto, como carro ou reforma, sem mexer no orçamento. Dá pra importar de planilha.',
+  },
+  {
+    icon: LayoutGrid,
+    title: 'Espaços',
+    desc: 'Pessoal, empresa e o que mais precisar: cada um com sua grade separada, na mesma conta.',
+  },
+  {
+    icon: Layers,
+    title: 'Contas agrupadas',
+    desc: 'Junte várias contas numa linha só, como as da casa da mãe, e pague tudo de uma vez.',
   },
 ]
 

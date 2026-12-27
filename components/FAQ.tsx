@@ -6,7 +6,7 @@ import { SITE } from '@/lib/site'
 const faqs: { q: string; a: ReactNode }[] = [
   {
     q: 'Quanto custa?',
-    a: 'É um plano só, com todas as funções e sem anúncios: R$ 49,90 por mês ou R$ 399,90 por ano (cerca de R$ 33,33 por mês). Os primeiros 7 dias são de teste: você cadastra uma forma de pagamento e só é cobrado quando o teste termina. Se cancelar antes, não paga nada.',
+    a: 'É um plano só, com todas as funções e sem anúncios: R$ 399,90 por ano (cerca de R$ 33,33 por mês) ou R$ 49,90 por mês. Os primeiros 7 dias são grátis: você cadastra uma forma de pagamento e só é cobrado quando o teste termina. Se cancelar antes, não paga nada.',
   },
   {
     q: 'E se eu assinar e me arrepender?',
@@ -14,7 +14,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Qual a diferença pro Mobills / Organizze?',
-    a: 'Os dois são ótimos, mas pensam mês a mês. O Sua Grana mostra o ANO INTEIRO numa tela só: janeiro a dezembro, sobra de cada mês e do ano, metas e faturas dentro do mesmo planejamento. Pra quem quer planejar o ano (e não só registrar gastos), faz bastante diferença.',
+    a: 'Os dois são ótimos e também preveem saldo e geram relatórios. No Sua Grana, o ANO INTEIRO é a tela principal: janeiro a dezembro numa grade que você edita e paga ali mesmo, com a sobra de cada mês, metas e faturas no mesmo planejamento. Pra quem quer planejar o ano (e não só registrar gastos), faz bastante diferença.',
   },
   {
     q: 'Funciona no celular?',

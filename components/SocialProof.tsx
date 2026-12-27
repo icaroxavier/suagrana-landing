@@ -9,12 +9,12 @@ const numbers = [
   {
     icon: Eye,
     metric: '12 meses',
-    label: 'em uma única tela — sem rolar',
+    label: 'do ano em uma única tela',
   },
   {
     icon: FileSpreadsheet,
     metric: '0 fórmulas',
-    label: 'pra quebrar com Excel quebrado',
+    label: 'pra montar ou consertar',
   },
   {
     icon: ShieldCheck,

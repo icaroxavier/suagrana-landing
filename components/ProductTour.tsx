@@ -5,8 +5,8 @@ import { SITE } from '@/lib/site'
 import { BrowserShot } from '@/components/Screenshot'
 
 /**
- * Tour com screenshots REAIS do app (conta de demonstração, capturadas com
- * playwright). Cada bloco: texto + benefícios de um lado, tela do outro
+ * Tour com telas REAIS do app com dados fictícios (geradas no repo do app:
+ * `scripts/gen-ipad-screenshots.mjs --landing`). Cada bloco: texto + benefícios de um lado, tela do outro
  * (alternando lado).
  */
 const blocks = [
@@ -47,7 +47,7 @@ const blocks = [
     alt: 'Tela de metas com progresso e previsão de conclusão',
   },
   {
-    kicker: 'Dashboard',
+    kicker: 'Resumo',
     title: 'O resumo do seu ano',
     body: 'Sobra do ano, taxa de poupança, média mensal e para onde foi o dinheiro, por tipo de gasto. Dá pra somar estimativas de gastos variáveis na projeção.',
     bullets: [
@@ -56,7 +56,7 @@ const blocks = [
       'Sobra projetada com os seus estipulados',
     ],
     src: '/screenshots/desktop-dashboard.jpg',
-    alt: 'Dashboard com KPIs do ano e gráficos de entradas e saídas',
+    alt: 'Resumo com os números do ano e gráficos de entradas e saídas',
   },
 ]
 
@@ -136,10 +136,10 @@ export function ProductTour() {
 
         <div className="mt-14 text-center">
           <Link
-            href={SITE.loginUrl}
+            href={SITE.signupUrl}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-6 py-3 text-base font-semibold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg"
           >
-            Testar por 7 dias
+            Testar 7 dias grátis
             <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="mt-3 text-xs text-slate-500">

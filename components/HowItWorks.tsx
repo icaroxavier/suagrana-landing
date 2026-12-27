@@ -1,8 +1,8 @@
 const steps = [
   {
     n: 1,
-    title: 'Cadastre suas recorrências',
-    desc: 'Aluguel, salário, faturas, assinaturas. Em 5 minutos o ano todo fica projetado.',
+    title: 'Monte sua grade com o guia',
+    desc: 'Sua renda, contas fixas e cartões. Em poucos minutos o ano todo fica projetado.',
   },
   {
     n: 2,
@@ -25,7 +25,7 @@ export function HowItWorks() {
             Como funciona
           </h2>
           <p className="mt-4 text-lg text-slate-600">
-            Três passos. Sem onboarding chato.
+            Três passos. Um guia rápido monta a sua grade com você.
           </p>
         </div>
 

@@ -43,11 +43,11 @@ export function Hero() {
 
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Link
-                href={SITE.loginUrl}
+                href={SITE.signupUrl}
                 onClick={() => trackLeadCTA('hero')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-6 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg"
               >
-                Testar por 7 dias
+                Testar 7 dias grátis
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <AppStoreBadge height={50} />

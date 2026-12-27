@@ -27,16 +27,16 @@ export function FinalCTA() {
 
         <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-relaxed text-slate-600">
           Cadastre suas recorrências e o app monta o ano inteiro pra você. Sem
-          planilha e sem fórmula. Os primeiros 7 dias são de teste.
+          planilha e sem fórmula. Os primeiros 7 dias são grátis.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href={SITE.loginUrl}
+            href={SITE.signupUrl}
             onClick={() => trackLeadCTA('final_cta')}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-emerald-200/50 transition-all hover:bg-emerald-700 hover:shadow-xl"
           >
-            Testar por 7 dias
+            Testar 7 dias grátis
             <ArrowRight className="h-5 w-5" />
           </Link>
           <AppStoreBadge height={56} />
@@ -58,9 +58,8 @@ export function FinalCTA() {
         </ul>
 
         <p className="mt-4 text-xs text-slate-500">
-          Depois do teste, <strong className="text-slate-700">R$ 49,90</strong>{' '}
-          por mês ou <strong className="text-slate-700">R$ 399,90</strong> por
-          ano.
+          Depois do teste, <strong className="text-slate-700">R$ 399,90</strong>{' '}
+          por ano ou <strong className="text-slate-700">R$ 49,90</strong> por mês.
         </p>
       </div>
     </section>

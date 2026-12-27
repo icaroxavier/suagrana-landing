@@ -8,10 +8,12 @@ export const SITE = {
   shortDescription:
     'O app que mostra os 12 meses do seu ano em uma tela: quanto entra, quanto sai e quanto sobra no fim. Recorrências, cartões, metas e contas. 7 dias de teste, na web e no iPhone.',
   longDescription:
-    'Pare de planejar mês a mês. O Sua Grana monta janeiro a dezembro em uma tela só: você cadastra suas recorrências uma vez e o app projeta o ano inteiro. Veja quanto sobra todo mês, o que está pra vencer, a fatura de cada cartão (à vista ou parcelado), suas metas com aporte mensal, o saldo real das contas, quem te deve e um dashboard do ano. Um plano só, com tudo incluído e sem anúncios: 7 dias de teste, depois R$ 49,90 por mês ou R$ 399,90 por ano.',
+    'Pare de planejar mês a mês. O Sua Grana monta janeiro a dezembro em uma tela só: você cadastra suas recorrências uma vez e o app projeta o ano inteiro. Veja quanto sobra todo mês, o que está pra vencer, a fatura de cada cartão (à vista ou parcelado), suas metas com aporte mensal, o saldo real das contas, quem te deve e um resumo do ano. Um plano só, com tudo incluído e sem anúncios: 7 dias grátis, depois R$ 399,90 por ano ou R$ 49,90 por mês.',
   url: 'https://suagrana.com',
   appUrl: 'https://app.suagrana.com',
   loginUrl: 'https://app.suagrana.com/login',
+  /** "Testar 7 dias grátis": o app já abre em "Criar conta". */
+  signupUrl: 'https://app.suagrana.com/login?criar=1',
   /**
    * App iOS. O selo "Baixar na App Store" só aparece quando o app está de
    * fato na loja: `AppStoreBadge` consulta a API pública da Apple (iTunes

@@ -9,15 +9,14 @@ type Row = {
 }
 
 const rows: Row[] = [
-  { feature: 'Ver o ano inteiro em uma tela', suaGrana: true, mobills: false, organizze: false, planilha: '⚠️ com fórmula' },
-  { feature: 'Sobra do ano calculada automaticamente', suaGrana: true, mobills: '⚠️ só mês', organizze: '⚠️ só mês', planilha: false },
-  { feature: 'Cadastra recorrência uma vez (e o ano inteiro aparece)', suaGrana: true, mobills: true, organizze: true, planilha: false },
-  { feature: 'Faturas de cartão com parcelamento automático', suaGrana: true, mobills: true, organizze: true, planilha: false },
-  { feature: 'Alertas de pendências (atrasado, vence hoje, próximos)', suaGrana: true, mobills: true, organizze: true, planilha: false },
-  { feature: 'Metas com aporte dentro do planejamento do mês', suaGrana: true, mobills: '?', organizze: '?', planilha: '⚠️ manual' },
-  { feature: 'Dashboard de projeção do ano', suaGrana: true, mobills: '⚠️ só mês', organizze: '⚠️ só mês', planilha: false },
-  { feature: 'Um plano só, com todas as funções e sem anúncios', suaGrana: true, mobills: '?', organizze: '?', planilha: true },
-  { feature: 'LGPD + criptografia + opt-in granular', suaGrana: true, mobills: '?', organizze: '?', planilha: false },
+  { feature: 'Grade com os 12 meses, pra editar e pagar na mesma tela', suaGrana: true, mobills: '?', organizze: '?', planilha: '⚠️ com fórmula' },
+  { feature: 'Sobra do ano inteiro já com metas e faturas', suaGrana: true, mobills: '?', organizze: '?', planilha: '⚠️ com fórmula' },
+  { feature: 'Aporte das metas dentro da sobra do mês', suaGrana: true, mobills: '?', organizze: '?', planilha: '⚠️ manual' },
+  { feature: 'Previsão de saldo dos próximos meses', suaGrana: true, mobills: true, organizze: true, planilha: '⚠️ com fórmula' },
+  { feature: 'Cadastra a recorrência uma vez e ela se repete', suaGrana: true, mobills: true, organizze: true, planilha: false },
+  { feature: 'Compra parcelada cai sozinha nas próximas faturas', suaGrana: true, mobills: true, organizze: true, planilha: false },
+  { feature: 'Alertas de contas a pagar', suaGrana: true, mobills: true, organizze: true, planilha: false },
+  { feature: 'Um plano só, com todas as funções', suaGrana: true, mobills: '2 planos pagos', organizze: '3 planos', planilha: '—' },
 ]
 
 /**
@@ -36,8 +35,8 @@ export function Comparison() {
             <span className="text-income">não Mobills, Organizze ou planilha?</span>
           </h2>
           <p className="mt-4 text-balance text-lg text-slate-600">
-            Comparação honesta. Todos os 3 concorrentes têm features ótimas. A
-            diferença é que só o Sua Grana monta o ano inteiro de uma vez.
+            Comparação honesta: os três resolvem bem muita coisa. A diferença é que
+            o Sua Grana foi feito em volta do ano inteiro.
           </p>
         </div>
 
@@ -90,8 +89,9 @@ export function Comparison() {
         </div>
 
         <p className="mt-4 text-center text-xs text-slate-500">
-          Concorrentes: baseado nos sites oficiais e planos pagos comparáveis
-          (junho/2026); &quot;?&quot; = não documentado. Errei algo?{' '}
+          Concorrentes: sites oficiais e centrais de ajuda, consultados em
+          26/12/2026; &quot;?&quot; = não encontramos na documentação. Errei
+          algo?{' '}
           <a href="mailto:contato@suagrana.com" className="underline hover:text-slate-700">
             me avisa
           </a>

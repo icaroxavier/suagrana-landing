@@ -4,7 +4,7 @@ const personas = [
   {
     icon: Briefcase,
     title: 'CLT com salário fixo',
-    desc: 'Vê quanto sobra todo mês, separa pro IPVA de outubro, planeja o 13º.',
+    desc: 'Vê quanto sobra todo mês, com INSS, IR, férias e 13º calculados. Separa pro IPVA e não se aperta.',
     accent: 'emerald',
   },
   {
@@ -16,7 +16,7 @@ const personas = [
   {
     icon: Heart,
     title: 'Casal organizando finanças',
-    desc: 'Duas rendas, contas conjuntas, planos pra o ano. Tudo na mesma grade.',
+    desc: 'Um de vocês cuida do ano da casa: as duas rendas e as contas conjuntas num espaço só pra isso, separado do pessoal.',
     accent: 'rose',
   },
   {

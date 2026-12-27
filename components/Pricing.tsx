@@ -11,18 +11,20 @@ import { trackLeadCTA } from '@/lib/metaPixel'
  * pagamento. Os valores são os mesmos do app (`PLAN_PRICES` no repo grana).
  */
 const plans = [
-  { id: 'monthly', name: 'Mensal', price: 4990, months: 1, save: 0 },
   { id: 'annual', name: 'Anual', price: 39990, months: 12, save: 33 },
+  { id: 'monthly', name: 'Mensal', price: 4990, months: 1, save: 0 },
 ]
 
 const included = [
   'Grade do ano inteiro',
-  'Recorrências mensais e anuais',
+  'Recorrências semanais, mensais e anuais',
   'Cartões: à vista e parcelado',
   'Metas com aporte na grade',
   'Contas com saldo real',
   'A receber e estipular gastos',
-  'Dashboard do ano',
+  'Salário CLT, aluguel e financiamento',
+  'Anotar gastos e espaços separados',
+  'Resumo do ano',
   'Web e app para iPhone',
 ]
 
@@ -42,8 +44,8 @@ export function Pricing() {
             Um plano só. <span className="text-income">Tudo incluído.</span>
           </h2>
           <p className="mt-4 text-balance text-lg text-slate-600">
-            Todas as funções, sem anúncios. Você testa por 7 dias e escolhe se
-            paga por mês ou por ano.
+            Todas as funções, sem anúncios. São 7 dias grátis, e você escolhe se
+            paga por ano ou por mês.
           </p>
         </div>
 
@@ -78,7 +80,7 @@ export function Pricing() {
                     : 'Cobrado todo mês'}
                 </p>
                 <Link
-                  href={SITE.loginUrl}
+                  href={SITE.signupUrl}
                   onClick={() => trackLeadCTA(`pricing_${plan.id}`)}
                   className={`mt-auto inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2.5 text-base font-semibold text-white transition-colors ${
                     annual
@@ -86,7 +88,7 @@ export function Pricing() {
                       : 'bg-slate-900 hover:bg-slate-800'
                   }`}
                 >
-                  Testar por 7 dias
+                  Testar 7 dias grátis
                 </Link>
               </div>
             )
@@ -112,7 +114,7 @@ export function Pricing() {
           <p>
             Assinou e se arrependeu? Você tem <strong>7 dias</strong> pra pedir
             reembolso integral (CDC, Art. 49). Cancele quando quiser, sem
-            fidelidade.
+            fidelidade. Quem assina pela App Store pede o reembolso à Apple.
           </p>
         </div>
       </div>
