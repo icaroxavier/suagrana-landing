@@ -76,7 +76,7 @@ export function trackMetaEvent(
 }
 
 /**
- * Helper especifico pro CTA "Comecar gratis" — sinaliza intent de signup.
+ * Helper especifico pro CTA "Testar por 7 dias" — sinaliza intent de signup.
  * Dispara antes de redirecionar pro app.suagrana.com/login pra Meta
  * conectar a sessao de landing com a de app.
  */

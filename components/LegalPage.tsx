@@ -8,14 +8,17 @@ import { Footer } from '@/components/Footer'
  * (`src/features/legal/*.tsx` no repo icaroxavier/grana — fonte da
  * verdade): mudou lá, atualize aqui e esta data junto.
  */
-export const LEGAL_UPDATED_AT = '15 de dezembro de 2026'
+export const LEGAL_UPDATED_AT = '26 de dezembro de 2026'
 
 /** Moldura das páginas legais: cabeçalho, data e tipografia (`.legal`). */
 export function LegalPage({
   title,
+  updatedAt = LEGAL_UPDATED_AT,
   children,
 }: {
   title: string
+  /** Só quando a página não mudou junto com as outras. */
+  updatedAt?: string
   children: ReactNode
 }) {
   return (
@@ -24,7 +27,7 @@ export function LegalPage({
       <main className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
         <p className="mt-2 text-sm text-slate-500">
-          Última atualização: {LEGAL_UPDATED_AT}
+          Última atualização: {updatedAt}
         </p>
         <article className="legal mt-8">{children}</article>
       </main>

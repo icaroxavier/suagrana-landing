@@ -1,10 +1,10 @@
-import { BadgeDollarSign, Eye, FileSpreadsheet, ShieldCheck } from 'lucide-react'
+import { CalendarCheck, Eye, FileSpreadsheet, ShieldCheck } from 'lucide-react'
 
 const numbers = [
   {
-    icon: BadgeDollarSign,
-    metric: 'R$ 0',
-    label: 'pra usar todas as funções',
+    icon: CalendarCheck,
+    metric: '7 dias',
+    label: 'de teste, depois R$ 19,90/mês',
   },
   {
     icon: Eye,

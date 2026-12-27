@@ -12,9 +12,9 @@ import { HeroShot } from '@/components/Screenshot'
  * Hero da landing:
  *   1. Pergunta-gatilho (hook) em vez de feature
  *   2. Promessa específica
- *   3. CTA "criar conta grátis" + selo da App Store (aparece sozinho quando
+ *   3. CTA "testar por 7 dias" + selo da App Store (aparece sozinho quando
  *      o app estiver publicado — ver AppStoreBadge)
- *   4. Selos de prova (grátis, web + iPhone, LGPD)
+ *   4. Selos de prova (teste e preço, web + iPhone, LGPD)
  *   5. Screenshot REAL da grade (conta de demonstração)
  */
 export function Hero() {
@@ -25,7 +25,7 @@ export function Hero() {
           {/* ───── Texto ───── */}
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">
-              Grátis · Web e iPhone
+              7 dias de teste · Web e iPhone
             </div>
 
             <h1 className="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.4rem]">
@@ -47,7 +47,7 @@ export function Hero() {
                 onClick={() => trackLeadCTA('hero')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-6 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg"
               >
-                Criar minha conta grátis
+                Testar por 7 dias
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <AppStoreBadge height={50} />
@@ -56,7 +56,7 @@ export function Hero() {
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-600">
               <li className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                Grátis pra usar tudo, sem cartão
+                7 dias de teste, depois R$ 19,90/mês
               </li>
               <li className="inline-flex items-center gap-1.5">
                 <Smartphone className="h-4 w-4 text-emerald-600" />

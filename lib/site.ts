@@ -6,9 +6,9 @@ export const SITE = {
   name: 'Sua Grana',
   tagline: 'Veja seu ano financeiro inteiro em uma tela. Saiba quanto sobra em dezembro.',
   shortDescription:
-    'O app que mostra os 12 meses do seu ano em uma tela: quanto entra, quanto sai e quanto sobra no fim. Recorrências, cartões, metas e contas. Grátis, na web e no iPhone.',
+    'O app que mostra os 12 meses do seu ano em uma tela: quanto entra, quanto sai e quanto sobra no fim. Recorrências, cartões, metas e contas. Teste por 7 dias; depois, R$ 19,90 por mês.',
   longDescription:
-    'Pare de planejar mês a mês. O Sua Grana monta janeiro a dezembro em uma tela só: você cadastra suas recorrências uma vez e o app projeta o ano inteiro. Veja quanto sobra todo mês, o que está pra vencer, a fatura de cada cartão (à vista ou parcelado), suas metas com aporte mensal, o saldo real das contas, quem te deve e um dashboard do ano. Grátis pra usar tudo, com anúncios; a assinatura opcional remove os anúncios a partir de R$ 14,99/mês no plano anual.',
+    'Pare de planejar mês a mês. O Sua Grana monta janeiro a dezembro em uma tela só: você cadastra suas recorrências uma vez e o app projeta o ano inteiro. Veja quanto sobra todo mês, o que está pra vencer, a fatura de cada cartão (à vista ou parcelado), suas metas com aporte mensal, o saldo real das contas, quem te deve e um dashboard do ano. Um plano só, com tudo incluído e sem anúncios: 7 dias de teste e depois R$ 19,90 por mês ou R$ 179,90 por ano.',
   url: 'https://suagrana.com',
   appUrl: 'https://app.suagrana.com',
   loginUrl: 'https://app.suagrana.com/login',

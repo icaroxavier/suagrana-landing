@@ -5,12 +5,12 @@ import { SITE } from '@/lib/site'
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
-    q: 'É grátis mesmo?',
-    a: 'Sim. Todas as funções ficam liberadas sem pagar nada e sem cadastrar cartão. O app se mantém com anúncios. Se preferir usar sem anúncios, existe uma assinatura opcional a partir de R$ 14,99/mês no plano anual, e ela não libera nada a mais: só tira os anúncios.',
+    q: 'Quanto custa? Tem teste?',
+    a: 'O plano é um só, com todas as funções e sem anúncios: R$ 19,90 por mês ou R$ 179,90 por ano (equivale a R$ 14,99/mês). Você testa tudo por 7 dias antes de pagar. Pra começar, é preciso cadastrar um cartão; quando o teste termina, a cobrança é automática. Se cancelar antes disso, não paga nada.',
   },
   {
     q: 'E se eu assinar e me arrepender?',
-    a: 'Você tem 7 dias pra pedir reembolso integral, sem precisar justificar (CDC, Art. 49). Depois disso, dá pra cancelar a qualquer momento em Meu perfil → Gerenciar, e você continua sem anúncios até o fim do período já pago.',
+    a: 'Você tem 7 dias pra pedir reembolso integral, sem precisar justificar (CDC, Art. 49). Depois disso, dá pra cancelar a qualquer momento em Meu perfil → Gerenciar, e você continua usando até o fim do período já pago.',
   },
   {
     q: 'Qual a diferença pro Mobills / Organizze?',
@@ -23,7 +23,8 @@ const faqs: { q: string; a: ReactNode }[] = [
         Sim. Funciona no navegador de qualquer celular, sem instalar nada, e{' '}
         <IphoneAvailability />, com lembretes pra não esquecer as contas. É a
         mesma conta na web e no app. No Android, o app está em teste na
-        Google Play e chega em breve; até lá, use pelo navegador do celular.
+        Google Play e chega em breve; até lá, use pelo navegador do celular. A
+        assinatura é feita aqui na web.
       </>
     ),
   },
@@ -37,11 +38,11 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Dá pra separar pessoal e empresa? E usar em casal?',
-    a: 'Dá pra separar, sim: com os Espaços você cria várias grades isoladas na mesma conta (por exemplo, uma pessoal e uma da empresa/PJ), de graça e sem limite. Compartilhar um espaço com outra pessoa ainda não existe; hoje casais costumam usar uma conta cada.',
+    a: 'Dá pra separar, sim: com os Espaços você cria várias grades isoladas na mesma conta (por exemplo, uma pessoal e uma da empresa/PJ), sem custo extra e sem limite. Compartilhar um espaço com outra pessoa ainda não existe; hoje casais costumam usar uma conta cada.',
   },
   {
     q: 'Por que usar se eu já tenho uma planilha?',
-    a: 'Planilha quebra com uma fórmula errada, não avisa o que está pra vencer, não calcula a fatura do cartão sozinha e é ruim de usar no celular. E ainda toma 1 a 2 horas por mês pra manter. O Sua Grana faz tudo isso e é grátis.',
+    a: 'Planilha quebra com uma fórmula errada, não avisa o que está pra vencer, não calcula a fatura do cartão sozinha e é ruim de usar no celular. E ainda toma 1 a 2 horas por mês pra manter. O Sua Grana cuida de tudo isso pra você.',
   },
   {
     q: 'É confiável? Vocês são uma empresa?',

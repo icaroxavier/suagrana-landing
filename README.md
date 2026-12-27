@@ -59,7 +59,7 @@ components/
   Hero.tsx                # com mockup CSS ilustrativo da grade
   Features.tsx
   HowItWorks.tsx
-  Pricing.tsx             # 4 planos com badge "melhor valor"
+  Pricing.tsx             # plano único: teste, mensal e anual
   FAQ.tsx
   FinalCTA.tsx
   Footer.tsx

@@ -186,10 +186,6 @@ export default function Page() {
         Não vendemos seus dados. Não os usamos para enriquecer perfil de
         marketing de terceiros. Não os enviamos para corretores de dados.
       </p>
-      <p>
-        Os anúncios do plano grátis são exibidos pelo próprio app: não
-        compartilhamos seus dados com anunciantes.
-      </p>
 
       <h2>5. Transferência internacional</h2>
       <p>

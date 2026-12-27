@@ -111,14 +111,23 @@ export default function RootLayout({
               applicationCategory: 'FinanceApplication',
               operatingSystem: 'Web, iOS',
               description: SITE.longDescription,
-              // Grátis (com anúncios). Sem aggregateRating: só entra quando
+              // Um plano só, mensal ou anual. Sem aggregateRating: só entra quando
               // houver avaliações reais (ex.: da App Store) — nota inventada
               // é penalizada pelo Google.
-              offers: {
-                '@type': 'Offer',
-                price: '0',
-                priceCurrency: 'BRL',
-              },
+              offers: [
+                {
+                  '@type': 'Offer',
+                  name: 'Mensal',
+                  price: '19.90',
+                  priceCurrency: 'BRL',
+                },
+                {
+                  '@type': 'Offer',
+                  name: 'Anual',
+                  price: '179.90',
+                  priceCurrency: 'BRL',
+                },
+              ],
             }),
           }}
         />

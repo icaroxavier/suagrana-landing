@@ -1,27 +1,18 @@
 'use client'
 
 import Link from 'next/link'
-import { Check, Crown, Sparkles, ShieldCheck } from 'lucide-react'
+import { Check, Crown, ShieldCheck } from 'lucide-react'
 
 import { SITE } from '@/lib/site'
 import { trackLeadCTA } from '@/lib/metaPixel'
 
 /**
- * Modelo: o app é GRÁTIS pra todo mundo (com anúncios). A assinatura é
- * opcional e só REMOVE os anúncios — nenhuma função fica presa atrás dela.
+ * Modelo: UM plano só, com tudo incluído. O que muda é a frequência do
+ * pagamento. 7 dias de teste, com cartão cadastrado; depois a cobrança é
+ * automática. Preços iguais aos do app (`features/billing/plans.ts`).
  */
 const plans = [
   { id: 'monthly', name: 'Mensal', price: 1990, months: 1, save: 0 },
-  { id: 'quarterly', name: 'Trimestral', price: 5390, months: 3, save: 10 },
-  {
-    id: 'semiannual',
-    name: 'Semestral',
-    price: 9990,
-    months: 6,
-    save: 16,
-    badge: 'Mais popular',
-    badgeIcon: Sparkles,
-  },
   {
     id: 'annual',
     name: 'Anual',
@@ -58,28 +49,30 @@ export function Pricing() {
       <div className="mx-auto max-w-6xl px-4">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-            <span className="text-income">Grátis</span> pra usar tudo.
+            Um plano só, <span className="text-income">com tudo incluído</span>.
           </h2>
           <p className="mt-4 text-balance text-lg text-slate-600">
-            Todas as funções liberadas, sem cartão. O app se mantém com
-            anúncios; se preferir sem eles, a assinatura é opcional.
+            Teste por 7 dias. Depois, você escolhe pagar por mês ou por ano.
+            Sem anúncios e sem fidelidade.
           </p>
         </div>
 
-        {/* Plano grátis */}
+        {/* Teste + o que está incluído */}
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border-2 border-income/50 bg-white p-6 shadow-md ring-4 ring-income/10 sm:p-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-2xl font-bold">Grátis</h3>
-              <p className="text-sm text-slate-500">Pra sempre, com anúncios</p>
-              <p className="mt-3 text-4xl font-extrabold tabular-nums">R$ 0</p>
+              <h3 className="text-2xl font-bold">7 dias de teste</h3>
+              <p className="mt-1 max-w-sm text-sm text-slate-500">
+                Depois, R$ 19,90/mês ou R$ 179,90/ano. Você cadastra o cartão
+                pra começar e só paga quando o teste termina.
+              </p>
             </div>
             <Link
               href={SITE.loginUrl}
-              onClick={() => trackLeadCTA('pricing_free')}
+              onClick={() => trackLeadCTA('pricing_trial')}
               className="inline-flex items-center justify-center rounded-lg bg-income px-6 py-3 text-base font-semibold text-white shadow-md hover:bg-emerald-700"
             >
-              Criar minha conta grátis
+              Testar por 7 dias
             </Link>
           </div>
           <ul className="mt-6 grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
@@ -92,16 +85,16 @@ export function Pricing() {
           </ul>
         </div>
 
-        {/* Sem anúncios (opcional) */}
+        {/* Frequência do pagamento */}
         <div className="mt-16 text-center">
-          <h3 className="text-xl font-bold">Prefere sem anúncios?</h3>
+          <h3 className="text-xl font-bold">Escolha como pagar</h3>
           <p className="mt-1 text-sm text-slate-600">
-            Assine pelo site e navegue sem nenhum anúncio. Mesmas funções do
-            grátis.
+            As funções são as mesmas. A cobrança é automática depois do teste;
+            cancelando antes, você não paga nada.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
           {plans.map((plan) => {
             const monthlyEquivalent = Math.round(plan.price / plan.months)
             const Badge = plan.badgeIcon
@@ -137,7 +130,7 @@ export function Pricing() {
                   </div>
                   {plan.months > 1 && (
                     <p className="mt-1 text-xs text-slate-500">
-                      {formatBRL(plan.price)} a cada {plan.months} meses
+                      {formatBRL(plan.price)} por ano
                     </p>
                   )}
                   {plan.save > 0 && (
@@ -156,7 +149,7 @@ export function Pricing() {
                       : 'bg-slate-900 text-white hover:bg-slate-800'
                   }`}
                 >
-                  Tirar os anúncios
+                  Testar por 7 dias
                 </Link>
               </div>
             )
