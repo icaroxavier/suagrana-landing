@@ -29,7 +29,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Meus dados financeiros estão seguros?',
-    a: 'Sim. Os dados ficam em bancos PostgreSQL gerenciados, com criptografia em trânsito (TLS) e em repouso, e cada acesso é validado pela sua sessão: uma conta nunca enxerga os dados de outra. Pagamentos da assinatura passam pela Stripe, pela Apple ou pelo Google; o número do cartão nunca passa pelos nossos servidores. Seguimos a LGPD, com consentimento separado pra cookies de análise e marketing.',
+    a: 'Sim. Os dados ficam em bancos PostgreSQL gerenciados, com criptografia em trânsito (TLS) e em repouso, e cada acesso é validado pela sua sessão: uma conta nunca enxerga os dados de outra. Pagamentos da assinatura passam pela Stripe, pela Apple ou pelo Google; o número do cartão nunca passa pelos nossos servidores. Seguimos a LGPD, com consentimento separado pra cookies de análise.',
   },
   {
     q: 'Posso apagar minha conta?',

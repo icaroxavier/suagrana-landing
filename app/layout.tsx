@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import { SupportButton } from '@/components/SupportButton'
-import { MetaPixel } from '@/components/MetaPixel'
 import { CookieBanner } from '@/components/CookieBanner'
 import { ConsentedAnalytics } from '@/components/ConsentedAnalytics'
 import { SITE } from '@/lib/site'
@@ -60,11 +59,6 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
-  // Verificação de domínio Meta Business — destrava Aggregated Event
-  // Measurement (iOS 14+ ATT). Token gerado em Business Settings → Domínios.
-  other: {
-    'facebook-domain-verification': 'aw2zqc6svnv93g4url9t1jdcigrtwq',
-  },
   robots: {
     index: true,
     follow: true,
@@ -94,7 +88,6 @@ export default function RootLayout({
       <body>
         {children}
         <SupportButton />
-        <MetaPixel />
         <CookieBanner />
         {/* Vercel Analytics/Speed Insights só depois do consentimento
             de "Análise" no banner (mesma regra da Política de Cookies). */}

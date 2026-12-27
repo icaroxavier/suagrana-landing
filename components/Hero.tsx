@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { ArrowRight, ShieldCheck, Smartphone, Lock } from 'lucide-react'
 
 import { SITE } from '@/lib/site'
-import { trackLeadCTA } from '@/lib/metaPixel'
 import { AppStoreBadge } from '@/components/AppStoreBadge'
 import { HeroShot } from '@/components/Screenshot'
 
@@ -44,7 +43,6 @@ export function Hero() {
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Link
                 href={SITE.signupUrl}
-                onClick={() => trackLeadCTA('hero')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-6 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg"
               >
                 Testar 7 dias grátis

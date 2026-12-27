@@ -11,12 +11,12 @@ export const metadata = pageMetadata(
 
 /**
  * Política de Cookies — mesmas categorias e regras da política do app
- * (Guia de cookies da ANPD, out/2022): necessários sempre; análise e
- * marketing só com consentimento, revogável em "Gerenciar cookies".
+ * (Guia de cookies da ANPD, out/2022): necessários sempre; análise
+ * só com consentimento, revogável em "Gerenciar cookies".
  */
 export default function Page() {
   return (
-    <LegalPage title="Política de Cookies" updatedAt="15 de dezembro de 2026">
+    <LegalPage title="Política de Cookies" updatedAt="27 de dezembro de 2026">
       <p>
         Esta página descreve os cookies e tecnologias similares (local
         storage, session storage) usados por este site (suagrana.com) e pelo
@@ -100,39 +100,6 @@ export default function Page() {
             <td>Speed Insights</td>
             <td>Métricas de desempenho (Web Vitals)</td>
             <td>Vercel</td>
-          </tr>
-        </tbody>
-      </LegalTable>
-
-      <h3>3. Marketing (opcional — exige consentimento)</h3>
-      <p>
-        Usamos o <strong>Meta Pixel</strong> (Facebook/Instagram) para medir
-        a eficácia dos anúncios que veiculamos nessas plataformas. Os eventos
-        enviados são: navegação entre páginas, clique em &quot;criar
-        conta&quot;, criação de conta e assinatura.{' '}
-        <strong>Nunca enviamos</strong> seus dados financeiros, apenas o fato
-        de que algum desses eventos aconteceu.
-      </p>
-      <p>
-        O Pixel <strong>só carrega se você aceitar &quot;Marketing&quot;</strong>{' '}
-        no banner. Se você recusar (ou revogar depois), apagamos os cookies{' '}
-        <code>_fbp</code> e <code>_fbc</code> deste domínio.
-      </p>
-      <LegalTable>
-        <thead>
-          <tr>
-            <th>Cookie</th>
-            <th>Finalidade</th>
-            <th>Retenção</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>_fbp</code>, <code>_fbc</code>
-            </td>
-            <td>Identificador do Meta Pixel — atribuição de conversões</td>
-            <td>90 dias</td>
           </tr>
         </tbody>
       </LegalTable>

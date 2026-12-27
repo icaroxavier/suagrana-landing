@@ -161,7 +161,7 @@ export default function Page() {
             <td>Consentimento (Art. 7º, I)</td>
           </tr>
           <tr>
-            <td>Medir anúncios (Meta Pixel) e comunicações de marketing</td>
+            <td>Comunicações de marketing</td>
             <td>Consentimento (Art. 7º, I)</td>
           </tr>
         </tbody>
@@ -211,12 +211,6 @@ export default function Page() {
           <strong>Pluggy</strong> — Open Finance (recurso em teste): só se você
           escolher conectar um banco, para trazer saldos, faturas e compras
           dessa instituição
-        </li>
-        <li>
-          <strong>Meta</strong> (Facebook/Instagram) — só se você aceitar os
-          cookies de marketing: recebe o fato de que você visitou uma página
-          ou criou a conta, para medir nossos anúncios. Nunca dados
-          financeiros.
         </li>
       </ul>
       <p>

@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { ArrowRight, ShieldCheck, Clock } from 'lucide-react'
 
 import { SITE } from '@/lib/site'
-import { trackLeadCTA } from '@/lib/metaPixel'
 import { AppStoreBadge } from '@/components/AppStoreBadge'
 
 /**
@@ -33,7 +32,6 @@ export function FinalCTA() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href={SITE.signupUrl}
-            onClick={() => trackLeadCTA('final_cta')}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-income px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-emerald-200/50 transition-all hover:bg-emerald-700 hover:shadow-xl"
           >
             Testar 7 dias grátis

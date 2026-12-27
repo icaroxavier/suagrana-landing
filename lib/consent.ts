@@ -4,7 +4,6 @@
  * Categorias:
  *   - necessários: sempre ligados (só a própria escolha, em localStorage)
  *   - análise: Vercel Analytics + Speed Insights — opt-in
- *   - marketing: Meta Pixel (_fbp/_fbc) — opt-in
  *
  * Mesma regra da Política de Cookies do app: nada opcional carrega antes
  * da escolha. A escolha pode ser revista a qualquer momento em "Gerenciar
@@ -21,7 +20,6 @@ const OPEN_EVENT = 'suagrana:consent:open'
 export interface Consent {
   necessary: true
   analytics: boolean
-  marketing: boolean
   version: string
   decided_at: string
 }
@@ -40,15 +38,11 @@ export function readConsent(): Consent | null {
   }
 }
 
-export function writeConsent(choice: {
-  analytics: boolean
-  marketing: boolean
-}): void {
+export function writeConsent(choice: { analytics: boolean }): void {
   if (typeof window === 'undefined') return
   const c: Consent = {
     necessary: true,
     analytics: choice.analytics,
-    marketing: choice.marketing,
     version: CONSENT_VERSION,
     decided_at: new Date().toISOString(),
   }
@@ -57,7 +51,6 @@ export function writeConsent(choice: {
   } catch {
     /* navegação privada sem storage: vale só pra esta visita */
   }
-  if (!c.marketing) clearMarketingCookies()
   window.dispatchEvent(new CustomEvent(CONSENT_CHANGED, { detail: c }))
 }
 
@@ -72,23 +65,25 @@ export function onOpenCookiePreferences(fn: () => void): () => void {
 }
 
 /**
- * Expira os cookies do Meta Pixel (`_fbp`, `_fbc`) ao recusar marketing —
- * inclusive os que sobraram de uma visita anterior. O Pixel grava no
- * domínio-raiz (`.suagrana.com`), então apaga em todas as variações.
+ * O banner já teve uma categoria de anúncios, que não existe mais. Tira esse
+ * campo da escolha salva e apaga os cookies que ela deixou (duram 90 dias: dá
+ * pra remover esta função a partir de abril/2027). A escolha de análise fica.
  */
-export function clearMarketingCookies(): void {
-  if (typeof document === 'undefined') return
-  const host = window.location.hostname
-  const parts = host.split('.')
-  const domains = ['', host, `.${host}`]
-  for (let i = 1; i < parts.length - 1; i++) {
-    domains.push(`.${parts.slice(i).join('.')}`)
-  }
-  for (const name of ['_fbp', '_fbc']) {
-    for (const d of domains) {
-      document.cookie =
-        `${name}=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/` +
-        (d ? `; domain=${d}` : '')
+export function dropAdConsent(): void {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return
+    const saved = JSON.parse(raw) as Record<string, unknown>
+    if (!('marketing' in saved)) return
+    delete saved.marketing
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
+    const root = window.location.hostname.split('.').slice(-2).join('.')
+    for (const name of ['_fbp', '_fbc']) {
+      const expired = `${name}=; Max-Age=0; path=/`
+      document.cookie = expired
+      document.cookie = `${expired}; domain=.${root}`
     }
+  } catch {
+    /* sem storage: nada salvo pra limpar */
   }
 }

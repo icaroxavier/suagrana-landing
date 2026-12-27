@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Cookie } from 'lucide-react'
 
 import {
-  clearMarketingCookies,
+  dropAdConsent,
   onOpenCookiePreferences,
   readConsent,
   writeConsent,
@@ -17,10 +17,10 @@ import {
  *
  *  1. Três botões com o MESMO peso visual: "Apenas necessários",
  *     "Personalizar"/"Salvar preferências" e "Aceitar todos".
- *  2. Granular: Análise e Marketing com escolha separada, desligados por
- *     padrão. Necessários sempre ligados.
- *  3. Nada opcional carrega antes da escolha (ver ConsentedAnalytics e
- *     MetaPixel). Reabre pelo "Gerenciar cookies" do rodapé.
+ *  2. Granular: Análise com escolha própria, desligada por padrão.
+ *     Necessários sempre ligados.
+ *  3. Nada opcional carrega antes da escolha (ver
+ *     ConsentedAnalytics). Reabre pelo "Gerenciar cookies" do rodapé.
  *
  * Compacto no celular: as categorias só aparecem em "Personalizar".
  */
@@ -28,9 +28,9 @@ export function CookieBanner() {
   const [open, setOpen] = useState(false)
   const [custom, setCustom] = useState(false)
   const [analytics, setAnalytics] = useState(false)
-  const [marketing, setMarketing] = useState(false)
 
   useEffect(() => {
+    dropAdConsent()
     const current = readConsent()
     if (!current) {
       // A escolha só existe no localStorage: o HTML estático sai sem banner e
@@ -39,23 +39,18 @@ export function CookieBanner() {
       setOpen(true)
     } else {
       setAnalytics(current.analytics)
-      setMarketing(current.marketing)
-      // Cookie do Pixel que sobrou de outra visita/versão, sem permissão.
-      if (!current.marketing) clearMarketingCookies()
     }
     return onOpenCookiePreferences(() => {
       const c = readConsent()
       setAnalytics(c?.analytics ?? false)
-      setMarketing(c?.marketing ?? false)
       setCustom(true)
       setOpen(true)
     })
   }, [])
 
-  function commit(choice: { analytics: boolean; marketing: boolean }) {
+  function commit(choice: { analytics: boolean }) {
     writeConsent(choice)
     setAnalytics(choice.analytics)
-    setMarketing(choice.marketing)
     setCustom(false)
     setOpen(false)
   }
@@ -80,8 +75,7 @@ export function CookieBanner() {
           <p className="text-sm font-semibold text-slate-900">Sobre cookies</p>
           <p className="mt-1 text-xs leading-relaxed text-slate-600">
             Usamos o <strong>necessário</strong> pro site funcionar. Medição de
-            uso (<strong>análise</strong>) e de anúncios (
-            <strong>marketing</strong>, Meta Pixel) só com a sua permissão.{' '}
+            uso (<strong>análise</strong>) só com a sua permissão.{' '}
             <Link
               href="/cookies/"
               className="font-medium text-emerald-700 underline underline-offset-2"
@@ -106,12 +100,6 @@ export function CookieBanner() {
                 checked={analytics}
                 onChange={setAnalytics}
               />
-              <Row
-                label="Marketing"
-                hint="Meta Pixel (Facebook/Instagram): mede o resultado dos nossos anúncios."
-                checked={marketing}
-                onChange={setMarketing}
-              />
             </fieldset>
           )}
         </div>
@@ -122,7 +110,7 @@ export function CookieBanner() {
         <button
           type="button"
           className={btn}
-          onClick={() => commit({ analytics: false, marketing: false })}
+          onClick={() => commit({ analytics: false })}
         >
           Apenas necessários
         </button>
@@ -130,7 +118,7 @@ export function CookieBanner() {
           <button
             type="button"
             className={btn}
-            onClick={() => commit({ analytics, marketing })}
+            onClick={() => commit({ analytics })}
           >
             Salvar preferências
           </button>
@@ -146,7 +134,7 @@ export function CookieBanner() {
         <button
           type="button"
           className={btn}
-          onClick={() => commit({ analytics: true, marketing: true })}
+          onClick={() => commit({ analytics: true })}
         >
           Aceitar todos
         </button>

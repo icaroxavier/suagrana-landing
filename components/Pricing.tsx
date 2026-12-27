@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { Check, Crown, ShieldCheck } from 'lucide-react'
 
 import { SITE } from '@/lib/site'
-import { trackLeadCTA } from '@/lib/metaPixel'
 
 /**
  * Um plano só, com tudo incluído e sem anúncios. Muda a frequência do
@@ -81,7 +80,6 @@ export function Pricing() {
                 </p>
                 <Link
                   href={SITE.signupUrl}
-                  onClick={() => trackLeadCTA(`pricing_${plan.id}`)}
                   className={`mt-auto inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2.5 text-base font-semibold text-white transition-colors ${
                     annual
                       ? 'bg-income hover:bg-emerald-700'
