@@ -33,6 +33,9 @@ export const SITE = {
    */
   instagramHandle: 'suagranapontocom',
   instagramUrl: 'https://instagram.com/suagranapontocom',
+  /** Mesmo nome de usuário nas três redes. */
+  tiktokUrl: 'https://www.tiktok.com/@suagranapontocom',
+  youtubeUrl: 'https://www.youtube.com/@suagranapontocom',
   /**
    * URL de WhatsApp com mensagem pré-preenchida. Trocar o número edita
    * só este lugar; usado no SupportButton, no Footer e em qualquer CTA.
