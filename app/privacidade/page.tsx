@@ -11,7 +11,10 @@ export const metadata = pageMetadata(
 /** Mesmo texto da Política de Privacidade do app (fonte da verdade). */
 export default function Page() {
   return (
-    <LegalPage title="Política de Privacidade">
+    <LegalPage
+      title="Política de Privacidade"
+      updatedAt="27 de dezembro de 2026"
+    >
       <p>
         Esta Política descreve como o <strong>{SITE.name}</strong> trata seus
         dados pessoais, em conformidade com a Lei Geral de Proteção de Dados
@@ -182,6 +185,10 @@ export default function Page() {
         <li>
           <strong>Render</strong> — servidor da aplicação (API) que processa
           seus lançamentos financeiros (Estados Unidos)
+        </li>
+        <li>
+          <strong>Neon</strong> — banco de dados onde ficam seus lançamentos
+          financeiros (servidores em São Paulo, Brasil)
         </li>
         <li>
           <strong>Stripe</strong> — processamento de pagamentos e assinaturas
