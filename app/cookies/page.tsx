@@ -16,7 +16,7 @@ export const metadata = pageMetadata(
  */
 export default function Page() {
   return (
-    <LegalPage title="Política de Cookies">
+    <LegalPage title="Política de Cookies" updatedAt="15 de dezembro de 2026">
       <p>
         Esta página descreve os cookies e tecnologias similares (local
         storage, session storage) usados por este site (suagrana.com) e pelo
