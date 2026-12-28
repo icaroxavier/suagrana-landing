@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <LegalPage
       title="Política de Privacidade"
-      updatedAt="27 de dezembro de 2026"
+      updatedAt="28 de dezembro de 2026"
     >
       <p>
         Esta Política descreve como o <strong>{SITE.name}</strong> trata seus
@@ -96,9 +96,19 @@ export default function Page() {
             <td>Registro de uso</td>
             <td>
               Dias em que você usou o app e a plataforma (web, iOS ou Android).
-              Não registramos o que você fez nem quais telas abriu
+              Também contamos quantas vezes por dia cada tela e cada etapa do
+              cadastro e da assinatura foi aberta, somando todo mundo: esse
+              número não diz quem abriu
             </td>
             <td>Automaticamente ao usar</td>
+          </tr>
+          <tr>
+            <td>Origem do cadastro</td>
+            <td>
+              De onde você chegou ao criar a conta: a rede ou o site (por
+              exemplo, Instagram) e o nome da campanha do link
+            </td>
+            <td>Link ou site por onde você entrou</td>
           </tr>
           <tr>
             <td>Cookies e similares</td>
@@ -145,7 +155,16 @@ export default function Page() {
           </tr>
           <tr>
             <td>
-              Medir quantas pessoas usam o app (contas novas, usuários ativos)
+              Medir quantas pessoas usam o app (contas novas, usuários ativos),
+              quais recursos são usados e as mudanças de situação das
+              assinaturas
+            </td>
+            <td>Legítimo interesse (Art. 7º, IX)</td>
+          </tr>
+          <tr>
+            <td>
+              Saber quais divulgações trazem contas e assinaturas. Não enviamos
+              essa informação às redes sociais nem montamos perfil seu
             </td>
             <td>Legítimo interesse (Art. 7º, IX)</td>
           </tr>
@@ -246,6 +265,10 @@ export default function Page() {
         <li>
           <strong>Registro de uso</strong> (dias de acesso): 400 dias, ou até
           você excluir a conta.
+        </li>
+        <li>
+          <strong>Origem do cadastro e histórico da assinatura</strong>:
+          enquanto a conta existir.
         </li>
         <li>
           <strong>Registros de consentimento</strong>: pelo prazo prescricional

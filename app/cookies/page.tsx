@@ -16,7 +16,7 @@ export const metadata = pageMetadata(
  */
 export default function Page() {
   return (
-    <LegalPage title="Política de Cookies" updatedAt="27 de dezembro de 2026">
+    <LegalPage title="Política de Cookies" updatedAt="28 de dezembro de 2026">
       <p>
         Esta página descreve os cookies e tecnologias similares (local
         storage, session storage) usados por este site (suagrana.com) e pelo
@@ -76,7 +76,45 @@ export default function Page() {
         </tbody>
       </LegalTable>
 
-      <h3>2. Análise (opcional — exige consentimento)</h3>
+      <h3>2. Origem da visita (some ao fechar a aba)</h3>
+      <p>
+        Medição nossa, sem empresa de anúncios envolvida e sem identificar você.
+        Este site só repassa ao app, no link do cadastro, a rede e a campanha
+        por onde você chegou; não guarda nada no seu navegador para isso. Base
+        legal: legítimo interesse (Art. 7º, IX da LGPD).
+      </p>
+      <LegalTable>
+        <thead>
+          <tr>
+            <th>Nome / chave</th>
+            <th>Finalidade</th>
+            <th>Duração</th>
+            <th>Onde</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>grana-origem</code>
+            </td>
+            <td>Rede ou site e campanha do link por onde você chegou</td>
+            <td>Até fechar a aba</td>
+            <td>App</td>
+          </tr>
+          <tr>
+            <td>
+              <code>grana-etapas</code>
+            </td>
+            <td>
+              Evita contar duas vezes a mesma etapa do cadastro ou da assinatura
+            </td>
+            <td>Até fechar a aba</td>
+            <td>App</td>
+          </tr>
+        </tbody>
+      </LegalTable>
+
+      <h3>3. Análise (opcional — exige consentimento)</h3>
       <p>
         Ajudam a entender o uso de forma agregada e a melhorar o desempenho.
         Sem dados pessoais identificáveis. Só carregam depois que você aceita

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { SupportButton } from '@/components/SupportButton'
+import { CampaignLinks } from '@/components/CampaignLinks'
 import { CookieBanner } from '@/components/CookieBanner'
 import { ConsentedAnalytics } from '@/components/ConsentedAnalytics'
 import { SITE } from '@/lib/site'
@@ -89,6 +90,7 @@ export default function RootLayout({
         {children}
         <SupportButton />
         <CookieBanner />
+        <CampaignLinks />
         {/* Vercel Analytics/Speed Insights só depois do consentimento
             de "Análise" no banner (mesma regra da Política de Cookies). */}
         <ConsentedAnalytics />
