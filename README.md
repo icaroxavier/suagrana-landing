@@ -1,31 +1,28 @@
 # Sua Grana — Landing
 
-Landing page de marketing pro [app principal](https://github.com/icaroxavier/grana). Construída em Next.js 15 (App Router) + Tailwind + Vercel Analytics/Speed Insights, com SEO completo (metadata, sitemap, robots, JSON-LD, OG).
+Site de marketing do [Sua Grana](https://suagrana.com), app de finanças pessoais que mostra os 12 meses do ano em uma tela: quanto entra, quanto sai e quanto sobra no fim.
+
+*Marketing site for Sua Grana, a personal finance app that shows your whole year on one screen. Static Next.js site with consent-gated analytics and SEO.*
+
+**No ar:** [suagrana.com](https://suagrana.com)
+
+![Grade anual do Sua Grana, com os 12 meses do ano em uma tela](public/screenshots/desktop-grade.jpg)
+
+## Destaques
+
+- **Site 100% estático:** `output: 'export'` gera HTML puro, servido direto da CDN, sem servidor.
+- **Privacidade (LGPD):** Vercel Analytics e Speed Insights só carregam depois do consentimento, que pode ser revisto no rodapé.
+- **Origem das visitas sem rastrear pessoas:** os links para o app levam só a rede e a campanha. Identificadores de clique (`fbclid`, `gclid`, `ttclid`) são descartados e nada é salvo no navegador.
+- **SEO:** metadata, Open Graph, sitemap, robots e JSON-LD `SoftwareApplication`.
+- **Selo da App Store automático:** o site consulta a API pública da Apple e só mostra o selo quando o app está na loja.
 
 ## Stack
 
-- **Next.js 15** (App Router, RSC, route handlers)
-- **React 19**
-- **TypeScript** estrito
-- **Tailwind v3** (cores alinhadas com o app: `income`/`expense`)
-- **lucide-react** pros ícones
-- **@vercel/analytics** + **@vercel/speed-insights**
-
-## SEO
-
-- `metadata` API por página (title, description, canonical, OG, Twitter)
-- `sitemap.ts` automático
-- `robots.ts`
-- JSON-LD `SoftwareApplication` no `<head>` global
-- `metadataBase` apontando pro domínio do site (`SITE.url` em `lib/site.ts`)
-- Headers e estrutura semântica (h1 único, h2 por seção)
-
-## Rotas
-
-- `/` — landing principal (Hero, Features, How it works, Pricing, FAQ, CTA)
-- `/privacidade` — Política de Privacidade (LGPD)
-- `/termos` — Termos de Uso
-- `/cookies` — Política de Cookies
+- Next.js 16 (App Router) e React 19
+- TypeScript
+- Tailwind CSS 3
+- lucide-react
+- Vercel Analytics e Speed Insights
 
 ## Rodar local
 
@@ -34,45 +31,34 @@ npm install
 npm run dev   # http://localhost:3000
 ```
 
-## Deploy (Vercel)
+Não precisa de variáveis de ambiente.
 
-1. Push pra GitHub (`grana-facil-landing` em repo separado).
-2. Vercel → Import Project → conectar repo.
-3. Sem env vars necessárias (`SITE` em `lib/site.ts` é estático).
-4. Ligar **Analytics** e **Speed Insights** no painel do projeto.
-5. Apontar o domínio final (`suagrana.com` pra landing, `app.suagrana.com` pro app) no Vercel.
+| Comando | O que faz |
+| --- | --- |
+| `npm run build` | Gera o site estático em `out/` |
+| `npm run lint` | Roda o ESLint |
+| `npm test` | Testa as regras de origem das visitas (`lib/origin.mjs`) |
+
+## Rotas
+
+- `/`: página principal
+- `/privacidade`: Política de Privacidade
+- `/termos`: Termos de Uso
+- `/cookies`: Política de Cookies
 
 ## Estrutura
 
 ```
-app/
-  layout.tsx              # SEO global + Analytics + JSON-LD
-  page.tsx                # landing principal
-  globals.css
-  sitemap.ts
-  robots.ts
-  privacidade/page.tsx
-  termos/page.tsx
-  cookies/page.tsx
-components/
-  Nav.tsx
-  Hero.tsx                # com mockup CSS ilustrativo da grade
-  Features.tsx
-  HowItWorks.tsx
-  Pricing.tsx             # 4 planos com badge "melhor valor"
-  FAQ.tsx
-  FinalCTA.tsx
-  Footer.tsx
-lib/
-  site.ts                 # constantes globais (nome, URL, contato)
-public/
-  favicon.svg
+app/          páginas, metadata global, sitemap e robots
+components/   seções da página, banner de cookies e selo da App Store
+lib/          constantes do site, SEO, consentimento e origem das visitas
+public/       ícones, imagem de compartilhamento e prints do app
+scripts/      geração de ícones e imagens
+tests/        testes da origem das visitas
 ```
 
 ## Manutenção
 
-Pra atualizar conteúdo (preço, links, copy): mexer em `lib/site.ts` ou nos
-componentes de `components/`. Cores do produto vivem em `tailwind.config.ts`.
-
-CTAs apontam pra `${SITE.loginUrl}` — definido em `lib/site.ts`. Se trocar o
-domínio do app, mudar lá só uma vez.
+- **Nome, links e contato:** `lib/site.ts`.
+- **Preços:** `Pricing.tsx`, `FAQ.tsx` e `FinalCTA.tsx` em `components/`, o JSON-LD em `app/layout.tsx` e a descrição em `lib/site.ts`.
+- **Cores:** `tailwind.config.ts`.
